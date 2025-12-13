@@ -9,45 +9,45 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = JUSTICIA___DERECHO
 build_property.RootNamespace = JUSTICIA___DERECHO
-build_property.ProjectDir = D:\PROGRMAS\visual studio\refors\JUSTICIA & DERECHO\JUSTICIA & DERECHO\
+build_property.ProjectDir = E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = D:\PROGRMAS\visual studio\refors\JUSTICIA & DERECHO\JUSTICIA & DERECHO
+build_property.MSBuildProjectDirectory = E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/PROGRMAS/visual studio/refors/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Account/Login.cshtml]
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/PROGRMAS/visual studio/refors/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Home/Index.cshtml]
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/PROGRMAS/visual studio/refors/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Home/Privacy.cshtml]
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/PROGRMAS/visual studio/refors/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Shared/Error.cshtml]
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/PROGRMAS/visual studio/refors/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Shared/_ValidationScriptsPartial.cshtml]
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/PROGRMAS/visual studio/refors/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/_ViewImports.cshtml]
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/PROGRMAS/visual studio/refors/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/_ViewStart.cshtml]
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/PROGRMAS/visual studio/refors/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Shared/_Layout.cshtml]
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-v545v13yo6

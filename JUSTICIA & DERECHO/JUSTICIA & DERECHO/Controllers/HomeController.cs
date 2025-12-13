@@ -9,25 +9,24 @@ namespace JUSTICIA___DERECHO.Controllers
     public class HomeController : Controller
     {
         public IActionResult Index()
-        {
+        {/*
             if (Session["AUNTENTICADO"] == null || !(bool)Session["AUNTENTICADO"])
             {
                 return RedirectToAction("Login", "Account");
             }
             ViewBag.Usuario = Session["USUARIO"];
-
+*/
             return View();
         }
         public ActionResult Privacy()
         {
             return View();
         }
-        [HttpPost]
-        public ActionResult CerrarSesion()
+
+        [HttpGet]
+        public IActionResult Login()
         {
-            Session.Clear();
-            SessionAbandon();
-            return RedirectToAction("Login", "Account");
+            return View("~/Views/Account/Login.cshtml");
         }
     }
 }

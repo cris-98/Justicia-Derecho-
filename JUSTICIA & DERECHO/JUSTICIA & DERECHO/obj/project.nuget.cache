@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "obCt6xODllg=",
+  "dgSpecHash": "t/mO6l1F8wg=",
   "success": true,
-  "projectFilePath": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO.csproj",
+  "projectFilePath": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\lozan\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\10.0.0\\microsoft.entityframeworkcore.tools.10.0.0.nupkg.sha512"
+    "C:\\Users\\usuario\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\10.0.0\\microsoft.entityframeworkcore.tools.10.0.0.nupkg.sha512"
   ],
   "logs": []
 }

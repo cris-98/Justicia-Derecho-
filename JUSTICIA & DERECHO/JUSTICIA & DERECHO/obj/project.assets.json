@@ -40,23 +40,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\lozan\\.nuget\\packages\\": {},
+    "C:\\Users\\usuario\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO.csproj",
+      "projectUniqueName": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO.csproj",
       "projectName": "JUSTICIA & DERECHO",
-      "projectPath": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO.csproj",
-      "packagesPath": "C:\\Users\\lozan\\.nuget\\packages\\",
-      "outputPath": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO\\obj\\",
+      "projectPath": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO.csproj",
+      "packagesPath": "C:\\Users\\usuario\\.nuget\\packages\\",
+      "outputPath": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA & DERECHO\\JUSTICIA & DERECHO\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\lozan\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\usuario\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -65,7 +65,6 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -116,7 +115,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.307/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

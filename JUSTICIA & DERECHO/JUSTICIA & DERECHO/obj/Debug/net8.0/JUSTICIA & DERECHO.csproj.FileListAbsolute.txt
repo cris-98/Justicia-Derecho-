@@ -1,0 +1,68 @@
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\rpswa.dswa.cache.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.GeneratedMSBuildEditorConfig.editorconfig
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.AssemblyInfoInputs.cache
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.AssemblyInfo.cs
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.csproj.CoreCompileInputs.cache
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.MvcApplicationPartsAssemblyInfo.cache
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.RazorAssemblyInfo.cache
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.RazorAssemblyInfo.cs
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.sourcelink.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\appsettings.Development.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\appsettings.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.staticwebassets.runtime.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.staticwebassets.endpoints.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.exe
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.deps.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.runtimeconfig.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.dll
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.pdb
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\rjimswa.dswa.cache.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\scopedcss\bundle\JUSTICIA & DERECHO.styles.css
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\scopedcss\projectbundle\JUSTICIA & DERECHO.bundle.scp.css
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.build.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.build.json.cache
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.development.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.dll
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\refint\JUSTICIA & DERECHO.dll
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.pdb
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.genruntimeconfig.cache
+E:\5to_Ciclo\DSW_1\Proyecto2\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\ref\JUSTICIA & DERECHO.dll
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\appsettings.Development.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\appsettings.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.staticwebassets.endpoints.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.staticwebassets.runtime.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.exe
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.deps.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.runtimeconfig.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.dll
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\bin\Debug\net8.0\JUSTICIA & DERECHO.pdb
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\rpswa.dswa.cache.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.GeneratedMSBuildEditorConfig.editorconfig
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.AssemblyInfoInputs.cache
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.AssemblyInfo.cs
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.csproj.CoreCompileInputs.cache
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.MvcApplicationPartsAssemblyInfo.cache
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.RazorAssemblyInfo.cache
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.RazorAssemblyInfo.cs
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.sourcelink.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\rjimswa.dswa.cache.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\scopedcss\bundle\JUSTICIA & DERECHO.styles.css
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\scopedcss\projectbundle\JUSTICIA & DERECHO.bundle.scp.css
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.build.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.build.json.cache
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.development.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.dll
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\refint\JUSTICIA & DERECHO.dll
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.pdb
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\JUSTICIA & DERECHO.genruntimeconfig.cache
+E:\5to_Ciclo\DSW_1\Proyecto\Justicia-Derecho-\JUSTICIA & DERECHO\JUSTICIA & DERECHO\obj\Debug\net8.0\ref\JUSTICIA & DERECHO.dll

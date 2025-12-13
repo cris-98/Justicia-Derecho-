@@ -1,50 +1,26 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\",
+  "WorkspaceRootPath": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\justicia \u0026 derecho.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\justicia \u0026 derecho.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\justicia \u0026 derecho.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|d:\\progrmas\\visual studio\\refors\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -65,51 +41,56 @@
               "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
             },
             {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Home\\Index.cshtml",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-22T18:35:25.291Z",
-              "EditorCaption": ""
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "_ViewStart.cshtml",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\_ViewStart.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\_ViewStart.cshtml",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\_ViewStart.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\_ViewStart.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-22T18:35:21.026Z",
+              "DocumentIndex": 4,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
+              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T03:48:41.863Z",
+              "IsPinned": true,
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Account\\Login.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Account\\Login.cshtml",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Account\\Login.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Account\\Login.cshtml",
-              "ViewState": "AgIAAH4AAAAAAAAAAAAAAI4AAABrAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-22T18:32:43.596Z",
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\appsettings.json",
+              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\appsettings.json",
+              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\appsettings.json",
+              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-04T03:40:49.415Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "JUSTICIA \u0026 DERECHO",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T02:28:13.53Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "JUSTICIA \u0026 DERECHO.csproj",
+              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj",
               "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj",
+              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj",
               "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
@@ -119,92 +100,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "_ViewImports.cshtml",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\_ViewImports.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\_ViewImports.cshtml",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\_ViewImports.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\_ViewImports.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-21T03:49:03.761Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-21T03:48:41.863Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
               "Title": "ErrorViewModel.cs",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Models\\ErrorViewModel.cs",
+              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Models\\ErrorViewModel.cs",
               "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Models\\ErrorViewModel.cs",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Models\\ErrorViewModel.cs",
+              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Models\\ErrorViewModel.cs",
               "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Models\\ErrorViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-21T03:48:37.853Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Error.cshtml",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Shared\\Error.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Shared\\Error.cshtml",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Shared\\Error.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Shared\\Error.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-21T03:49:02.303Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "_ValidationScriptsPartial.cshtml",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-21T03:49:00.273Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Program.cs",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Program.cs",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Program.cs",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-21T03:48:55.624Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\appsettings.json",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\appsettings.json",
-              "ToolTip": "D:\\PROGRMAS\\visual studio\\refors\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\appsettings.json",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-11-21T03:48:53.05Z",
               "EditorCaption": ""
             }
           ]
