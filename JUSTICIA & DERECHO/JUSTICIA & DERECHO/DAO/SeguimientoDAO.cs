@@ -11,7 +11,7 @@ namespace JUSTICIA___DERECHO.DAO
 
         public SeguimientoDAO(IConfiguration configuration)
         {
-            cadena = configuration.GetConnectionString("JusticiaDB") ?? "";
+            cadena = configuration.GetConnectionString("cn") ?? "";
         }
 
         // =============================================
@@ -59,7 +59,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // ACTUALIZAR SEGUIMIENTO
+        // ACTUALIZAR SEGUIMIENTO - AHORA USA SP
         // =============================================
         public string Actualizar(Seguimiento entity)
         {
@@ -68,14 +68,9 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        UPDATE Seguimientos 
-                        SET TipoMovimiento = @TipoMovimiento,
-                            Descripcion = @Descripcion
-                        WHERE IdSeguimiento = @IdSeguimiento";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ActualizarSeguimiento", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdSeguimiento", entity.IdSeguimiento);
                         cmd.Parameters.AddWithValue("@TipoMovimiento", entity.TipoMovimiento);
                         cmd.Parameters.AddWithValue("@Descripcion", entity.Descripcion ?? (object)DBNull.Value);
@@ -96,7 +91,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // ELIMINAR SEGUIMIENTO
+        // ELIMINAR SEGUIMIENTO - AHORA USA SP
         // =============================================
         public string Eliminar(int id)
         {
@@ -105,10 +100,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "DELETE FROM Seguimientos WHERE IdSeguimiento = @IdSeguimiento";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_EliminarSeguimiento", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdSeguimiento", id);
+
                         cn.Open();
                         int filasAfectadas = cmd.ExecuteNonQuery();
                         mensaje = filasAfectadas > 0
@@ -125,7 +121,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // BUSCAR POR ID
+        // BUSCAR POR ID - AHORA USA SP
         // =============================================
         public Seguimiento? Buscar(int id)
         {
@@ -134,10 +130,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "SELECT * FROM Seguimientos WHERE IdSeguimiento = @IdSeguimiento";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_BuscarSeguimiento", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdSeguimiento", id);
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {
@@ -157,7 +154,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // LISTAR TODOS
+        // LISTAR TODOS - AHORA USA SP
         // =============================================
         public IEnumerable<Seguimiento> Listado()
         {
@@ -166,9 +163,10 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "SELECT * FROM Seguimientos ORDER BY FechaSeguimiento DESC";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ListarSeguimientos", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {
@@ -188,7 +186,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // LISTAR POR CASO
+        // LISTAR POR CASO - AHORA USA SP
         // =============================================
         public IEnumerable<Seguimiento> ListadoPorCaso(int idRegistro)
         {
@@ -197,14 +195,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        SELECT * FROM Seguimientos 
-                        WHERE IdRegistro = @IdRegistro 
-                        ORDER BY NumeroSeguimiento DESC";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ListarSeguimientosPorCaso", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdRegistro", idRegistro);
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {

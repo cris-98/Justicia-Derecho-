@@ -1,0 +1,258 @@
+﻿@model JUSTICIA___DERECHO.Models.Registro
+@{
+    ViewData["Title"] = "Editar Caso";
+}
+
+<div class="container-fluid">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Casos</a></li>
+            <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.IdRegistro">@Model.NumeroCaso</a></li>
+            <li class="breadcrumb-item active">Editar</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="fas fa-edit"></i> Editar Caso: <strong>@Model.NumeroCaso</strong>
+                    </h4>
+                </div>
+                <div class="card-body">
+
+                    <!-- Alerta informativa -->
+                    <div class="alert alert-info" role="alert">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Nota:</strong> El número de caso no puede ser modificado. Los cambios quedarán registrados en el historial.
+                    </div>
+
+                    <!-- Mensajes de feedback -->
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show">
+                            <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <input asp-for="IdRegistro" type="hidden" />
+                        <input asp-for="NumeroCaso" type="hidden" />
+                        <input asp-for="Estado" type="hidden" />
+                        <input asp-for="UsuarioRegistro" type="hidden" />
+                        <input asp-for="FechaRegistro" type="hidden" />
+
+                        <div class="row">
+                            <!-- COLUMNA IZQUIERDA -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3 text-primary">
+                                    <i class="fas fa-user-tie"></i> Información del Caso
+                                </h5>
+
+                                <!-- Número de Caso (Solo lectura) -->
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-hashtag"></i> Número de Caso
+                                    </label>
+                                    <input value="@Model.NumeroCaso" class="form-control" readonly style="background-color: #f8f9fa;" />
+                                    <small class="text-muted">Este campo no puede ser modificado</small>
+                                </div>
+
+                                <!-- Abogado -->
+                                <div class="mb-3">
+                                    <label asp-for="Abogado" class="form-label">
+                                        <i class="fas fa-user-tie"></i> Abogado Responsable <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="Abogado" class="form-control" required />
+                                    <span asp-validation-for="Abogado" class="text-danger"></span>
+                                </div>
+
+                                <!-- Patrocinado -->
+                                <div class="mb-3">
+                                    <label asp-for="Patrocinado" class="form-label">
+                                        <i class="fas fa-user"></i> Patrocinado (Cliente) <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="Patrocinado" class="form-control"
+                                           placeholder="Nombre completo del cliente" required />
+                                    <span asp-validation-for="Patrocinado" class="text-danger"></span>
+                                </div>
+
+                                <!-- Tipo de Caso -->
+                                <div class="mb-3">
+                                    <label asp-for="TipoCaso" class="form-label">
+                                        <i class="fas fa-gavel"></i> Tipo de Caso <span class="text-danger">*</span>
+                                    </label>
+                                    <select asp-for="TipoCaso" class="form-select" asp-items="ViewBag.TiposCaso" required>
+                                        <option value="">-- Seleccione un tipo --</option>
+                                    </select>
+                                    <span asp-validation-for="TipoCaso" class="text-danger"></span>
+                                </div>
+
+                                <!-- Dependencia -->
+                                <div class="mb-3">
+                                    <label asp-for="Dependencia" class="form-label">
+                                        <i class="fas fa-building"></i> Dependencia <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="Dependencia" id="comisaria"
+                                               value="COMISARIA" @(Model.Dependencia == "COMISARIA" ? "checked" : "")>
+                                        <label class="btn btn-outline-primary" for="comisaria">
+                                            <i class="fas fa-shield-alt"></i> COMISARIA
+                                        </label>
+
+                                        <input type="radio" class="btn-check" name="Dependencia" id="fiscalia"
+                                               value="FISCALIA" @(Model.Dependencia == "FISCALIA" ? "checked" : "")>
+                                        <label class="btn btn-outline-primary" for="fiscalia">
+                                            <i class="fas fa-balance-scale"></i> FISCALIA
+                                        </label>
+                                    </div>
+                                    <span asp-validation-for="Dependencia" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- COLUMNA DERECHA -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3 text-primary">
+                                    <i class="fas fa-calendar-alt"></i> Fechas y Estado
+                                </h5>
+
+                                <!-- Fecha de Ingreso -->
+                                <div class="mb-3">
+                                    <label asp-for="FechaIngreso" class="form-label">
+                                        <i class="fas fa-calendar-plus"></i> Fecha de Ingreso <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="FechaIngreso" type="date" class="form-control" required />
+                                    <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+                                </div>
+
+                                <!-- Fecha de Vencimiento -->
+                                <div class="mb-3">
+                                    <label asp-for="FechaVencimiento" class="form-label">
+                                        <i class="fas fa-calendar-times"></i> Fecha de Vencimiento <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="FechaVencimiento" type="date" class="form-control" required />
+                                    <small class="text-muted">Fecha límite para presentar documentos</small>
+                                    <span asp-validation-for="FechaVencimiento" class="text-danger"></span>
+                                </div>
+
+                                <!-- Estado Actual (Solo lectura) -->
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-info-circle"></i> Estado Actual
+                                    </label>
+                                    <input value="@Model.Estado" class="form-control" readonly style="background-color: #f8f9fa;" />
+                                    <small class="text-muted">
+                                        Para cambiar el estado, use el botón "Cambiar Estado" en la vista de detalle
+                                    </small>
+                                </div>
+
+                                <!-- Descripción -->
+                                <div class="mb-3">
+                                    <label asp-for="OpcionLlenado" class="form-label">
+                                        <i class="fas fa-file-alt"></i> Descripción del Caso
+                                    </label>
+                                    <textarea asp-for="OpcionLlenado" class="form-control" rows="5"
+                                              placeholder="Descripción detallada del caso..."></textarea>
+                                    <small class="text-muted">Máximo 200 caracteres</small>
+                                    <span asp-validation-for="OpcionLlenado" class="text-danger"></span>
+                                </div>
+
+                                <!-- Información de registro -->
+                                <div class="alert alert-light border">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i> <strong>Registrado:</strong> @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")<br />
+                                        <i class="fas fa-user"></i> <strong>Por:</strong> @Model.UsuarioRegistro
+                                        @if (Model.FechaActualizacion.HasValue)
+                                        {
+                                            <br />
+                                            <i class="fas fa-edit"></i>
+
+                                            <strong>Última actualización:</strong> 
+                                            @Model.FechaActualizacion.Value.ToString("dd/MM/yyyy HH:mm")
+                                        }
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <hr class="my-4" />
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <a asp-action="Details" asp-route-id="@Model.IdRegistro" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-arrow-left"></i> Cancelar
+                                </a>
+                            </div>
+                            <div>
+                                <button type="submit" class="btn btn-warning btn-lg">
+                                    <i class="fas fa-save"></i> Guardar Cambios
+                                </button>
+                                <a asp-action="Details" asp-route-id="@Model.IdRegistro" class="btn btn-info btn-lg">
+                                    <i class="fas fa-eye"></i> Ver Detalle
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Validar que fecha vencimiento sea mayor a fecha ingreso
+        document.addEventListener('DOMContentLoaded', function() {
+            const fechaIngresoInput = document.querySelector('input[name="FechaIngreso"]');
+            const fechaVencimientoInput = document.querySelector('input[name="FechaVencimiento"]');
+
+            fechaIngresoInput.addEventListener('change', function() {
+                const fechaIngreso = new Date(this.value);
+                fechaIngreso.setDate(fechaIngreso.getDate() + 1);
+
+                const minFecha = fechaIngreso.toISOString().split('T')[0];
+                fechaVencimientoInput.setAttribute('min', minFecha);
+            });
+
+            // Trigger inicial
+            fechaIngresoInput.dispatchEvent(new Event('change'));
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 15px;
+    }
+
+    .card-header {
+        border-radius: 15px 15px 0 0 !important;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #ffc107;
+        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+    }
+
+    .btn-lg {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+
+    .alert-light {
+        background-color: #fafafa;
+    }
+</style>

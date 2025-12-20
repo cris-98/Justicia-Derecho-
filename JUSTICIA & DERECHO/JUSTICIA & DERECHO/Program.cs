@@ -1,27 +1,33 @@
+using System;
 using JUSTICIA___DERECHO.DAO;
 using JUSTICIA___DERECHO.Repositorio;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Registrar caché en memoria (necesario para la sesión)
+builder.Services.AddDistributedMemoryCache();
+
+// Configurar sesiones
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
 //Inyección de Dependencias
 builder.Services.AddScoped<IRegistro, RegistroDAO>();
 builder.Services.AddScoped<ISeguimiento, SeguimientoDAO>();
 builder.Services.AddScoped<IDocumento, DocumentoDAO>();
 builder.Services.AddScoped<IAlerta, AlertaDAO>();
 
-/*// 2. Configurar sesiones (para mantener login)
-builder.Services.AddSession(options =>
-{
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
-});*/
-
-// 4. Agregar HttpContextAccessor para acceder al contexto
+// Otros servicios...
 builder.Services.AddHttpContextAccessor();
 
 var app = builder.Build();
+
 
 
 // Configure the HTTP request pipeline.
@@ -37,7 +43,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// IMPORTANTE: El orden importa
+// El orden importa: UseSession antes de UseAuthorization y antes de endpoints
 app.UseSession();
 app.UseAuthorization();
 

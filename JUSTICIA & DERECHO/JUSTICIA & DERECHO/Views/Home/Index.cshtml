@@ -1,8 +1,269 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container-fluid">
+    <!-- Encabezado -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="mb-3">
+                <i class="fas fa-chart-line text-primary"></i> Dashboard - Sistema de Gestión Judicial
+            </h2>
+            <p class="text-muted">Panel de control del Estudio Jurídico "Justicia & Derecho"</p>
+        </div>
+    </div>
+
+    <!-- Tarjetas de Estadísticas -->
+    <div class="row g-3 mb-4">
+        <!-- Total de Casos -->
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100 bg-gradient-primary">
+                <div class="card-body text-center text-white">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-folder-open fa-3x"></i>
+                    </div>
+                    <h3 class="display-4 fw-bold">@(ViewBag.TotalCasos ?? 0)</h3>
+                    <p class="mb-0">Total de Casos</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 text-center">
+                    <a asp-controller="Registros" asp-action="Index" class="btn btn-light btn-sm">
+                        <i class="fas fa-eye"></i> Ver Todos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Casos Pendientes -->
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100 bg-gradient-warning">
+                <div class="card-body text-center text-white">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-clock fa-3x"></i>
+                    </div>
+                    <h3 class="display-4 fw-bold">@(ViewBag.CasosPendientes ?? 0)</h3>
+                    <p class="mb-0">Casos Pendientes</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 text-center">
+                    <a asp-controller="Registros" asp-action="Buscar" asp-route-estado="Pendiente"
+                       class="btn btn-light btn-sm">
+                        <i class="fas fa-search"></i> Filtrar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Casos En Proceso -->
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100 bg-gradient-info">
+                <div class="card-body text-center text-white">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-spinner fa-3x"></i>
+                    </div>
+                    <h3 class="display-4 fw-bold">@(ViewBag.CasosEnProceso ?? 0)</h3>
+                    <p class="mb-0">En Proceso</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 text-center">
+                    <a asp-controller="Registros" asp-action="Buscar" asp-route-estado="En Proceso"
+                       class="btn btn-light btn-sm">
+                        <i class="fas fa-search"></i> Filtrar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Casos Finalizados -->
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm h-100 bg-gradient-success">
+                <div class="card-body text-center text-white">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-check-circle fa-3x"></i>
+                    </div>
+                    <h3 class="display-4 fw-bold">@(ViewBag.CasosFinalizados ?? 0)</h3>
+                    <p class="mb-0">Finalizados</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 text-center">
+                    <a asp-controller="Registros" asp-action="Buscar" asp-route-estado="Finalizado"
+                       class="btn btn-light btn-sm">
+                        <i class="fas fa-search"></i> Filtrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertas y Acciones Rápidas -->
+    <div class="row">
+        <!-- Casos Próximos a Vencer -->
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white border-bottom">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-exclamation-triangle text-warning"></i>
+                            Casos Próximos a Vencer
+                        </h5>
+                        @if (ViewBag.CasosVencidos > 0)
+                        {
+                            <span class="badge bg-danger">@ViewBag.CasosVencidos Vencidos</span>
+                        }
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.CasosUrgentes != null && ViewBag.CasosUrgentes.Count > 0)
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Nº Caso</th>
+                                        <th>Cliente</th>
+                                        <th>Tipo</th>
+                                        <th>Vencimiento</th>
+                                        <th>Días Restantes</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var caso in ViewBag.CasosUrgentes)
+                                    {
+                                        <tr>
+                                            <td><strong>@caso.NumeroCaso</strong></td>
+                                            <td>@caso.Patrocinado</td>
+                                            <td><small>@caso.TipoCaso</small></td>
+                                            <td>@caso.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                <span class="badge bg-@caso.ColorUrgencia">
+                                                    @caso.DiasRestantes día(s)
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Registros" asp-action="Details"
+                                                   asp-route-id="@caso.IdRegistro"
+                                                   class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                            <p class="text-muted mb-0">No hay casos próximos a vencer</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones Rápidas -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt text-primary"></i> Acciones Rápidas
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-controller="Registros" asp-action="Create"
+                           class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus-circle"></i> Registrar Nuevo Caso
+                        </a>
+                        <a asp-controller="Registros" asp-action="Index"
+                           class="btn btn-info">
+                            <i class="fas fa-list"></i> Ver Todos los Casos
+                        </a>
+                        <a asp-controller="Registros" asp-action="Buscar"
+                           class="btn btn-secondary">
+                            <i class="fas fa-search"></i> Buscar Casos
+                        </a>
+                    </div>
+
+                    <hr class="my-3" />
+
+                    <h6 class="text-muted mb-3">
+                        <i class="fas fa-chart-pie"></i> Distribución por Dependencia
+                    </h6>
+                    <div class="progress mb-2" style="height: 25px;">
+                        <div class="progress-bar bg-primary" role="progressbar"
+                             style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                            COMISARIA (60%)
+                        </div>
+                    </div>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-info" role="progressbar"
+                             style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                            FISCALIA (40%)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información del Sistema -->
+            <div class="card shadow-sm border-0 bg-light">
+                <div class="card-body text-center">
+                    <i class="fas fa-balance-scale fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">JUSTICIA & DERECHO</h5>
+                    <p class="text-muted mb-0">Sistema de Gestión Judicial</p>
+                    <hr />
+                    <small class="text-muted">
+                        <i class="fas fa-clock"></i>
+                        @DateTime.Now.ToString("dddd, dd MMMM yyyy",
+                        new System.Globalization.CultureInfo("es-ES"))
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<style>
+    /* Tarjetas con gradiente */
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .bg-gradient-warning {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+
+    .stat-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2) !important;
+        }
+
+    .stat-icon {
+        opacity: 0.8;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        cursor: pointer;
+    }
+
+    .card {
+        border-radius: 15px;
+    }
+
+    .card-header {
+        border-radius: 15px 15px 0 0;
+    }
+</style>

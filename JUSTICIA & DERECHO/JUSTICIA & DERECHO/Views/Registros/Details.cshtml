@@ -1,0 +1,508 @@
+﻿@model JUSTICIA___DERECHO.Models.Registro
+@{
+    ViewData["Title"] = "Detalle del Caso";
+}
+
+<div class="container-fluid">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Casos</a></li>
+            <li class="breadcrumb-item active">@Model.NumeroCaso</li>
+        </ol>
+    </nav>
+
+    <!-- SECCIÓN 1: ENCABEZADO DEL CASO -->
+    <div class="card shadow-lg mb-4 border-0">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="mb-2">
+                        <i class="fas fa-folder-open text-primary"></i>
+                        <strong>@Model.NumeroCaso</strong>
+                    </h2>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-user"></i> <strong>Cliente:</strong> @Model.Patrocinado
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <!-- Badge de Estado -->
+                    @if (Model.Estado == "Pendiente")
+                    {
+                        <span class="badge bg-warning text-dark fs-5 px-4 py-2">
+                            <i class="fas fa-clock"></i> @Model.Estado
+                        </span>
+                    }
+                    else if (Model.Estado == "En Proceso")
+                    {
+                        <span class="badge bg-info fs-5 px-4 py-2">
+                            <i class="fas fa-spinner"></i> @Model.Estado
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success fs-5 px-4 py-2">
+                            <i class="fas fa-check-circle"></i> @Model.Estado
+                        </span>
+                    }
+
+                    <br /><br />
+
+                    <!-- Badge de Urgencia -->
+                    <span class="badge bg-@Model.ColorUrgencia fs-6 px-3 py-2">
+                        @if (Model.DiasRestantes < 0)
+                        {
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <text>Vencido hace @(Math.Abs(Model.DiasRestantes)) día(s)</text>
+                        }
+                        else
+                        {
+                            <i class="fas fa-calendar-alt"></i>
+                            <text>@Model.DiasRestantes día(s) restantes</text>
+                        }
+                    </span>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <hr class="my-3" />
+            <div class="btn-group" role="group">
+                <a asp-action="Edit" asp-route-id="@Model.IdRegistro" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Editar
+                </a>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCambiarEstado">
+                    <i class="fas fa-exchange-alt"></i> Cambiar Estado
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- COLUMNA IZQUIERDA: INFORMACIÓN -->
+        <div class="col-md-4">
+            <!-- SECCIÓN 2: INFORMACIÓN DEL CASO -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle"></i> Información del Caso
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5">
+                            <i class="fas fa-user-tie text-primary"></i> Abogado:
+                        </dt>
+                        <dd class="col-sm-7">@Model.Abogado</dd>
+
+                        <dt class="col-sm-5">
+                            <i class="fas fa-gavel text-primary"></i> Tipo:
+                        </dt>
+                        <dd class="col-sm-7">@Model.TipoCaso</dd>
+
+                        <dt class="col-sm-5">
+                            <i class="fas fa-building text-primary"></i> Dependencia:
+                        </dt>
+                        <dd class="col-sm-7">
+                            <span class="badge bg-secondary">@Model.Dependencia</span>
+                        </dd>
+
+                        <dt class="col-sm-5">
+                            <i class="fas fa-calendar-plus text-primary"></i> Ingreso:
+                        </dt>
+                        <dd class="col-sm-7">@Model.FechaIngreso.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-5">
+                            <i class="fas fa-calendar-times text-primary"></i> Vencimiento:
+                        </dt>
+                        <dd class="col-sm-7">@Model.FechaVencimiento.ToString("dd/MM/yyyy")</dd>
+
+                        @if (!string.IsNullOrEmpty(Model.OpcionLlenado))
+                        {
+                            <dt class="col-sm-12 mt-2">
+                                <i class="fas fa-file-alt text-primary"></i> Descripción:
+                            </dt>
+                            <dd class="col-sm-12">
+                                <p class="text-muted">@Model.OpcionLlenado</p>
+                            </dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: SEGUIMIENTOS Y DOCUMENTOS -->
+        <div class="col-md-8">
+            <!-- SECCIÓN 3: TIMELINE DE SEGUIMIENTOS -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history"></i> Timeline de Seguimientos
+                    </h5>
+                    <button type="button" class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#modalAgregarSeguimiento">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="seguimientosContainer">
+                        @if (Model.Seguimientos != null && Model.Seguimientos.Any())
+                        {
+                            <div class="timeline">
+                                @foreach (var seg in Model.Seguimientos.OrderByDescending(s => s.NumeroSeguimiento))
+                                {
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker bg-primary"></div>
+                                        <div class="timeline-content">
+                                            <div class="d-flex justify-content-between">
+                                                <h6 class="mb-1">
+                                                    <i class="fas fa-tag"></i> @seg.TipoMovimiento
+                                                </h6>
+                                                <small class="text-muted">
+                                                    @seg.FechaSeguimiento.ToString("dd/MM/yyyy HH:mm")
+                                                </small>
+                                            </div>
+                                            <p class="mb-1 text-muted">@seg.Descripcion</p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-user"></i> @seg.UsuarioRegistro
+                                            </small>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="fas fa-clock fa-3x text-muted mb-2"></i>
+                                <p class="text-muted">No hay seguimientos registrados</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: DOCUMENTOS ADJUNTOS -->
+            <div class="card shadow">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-paperclip"></i> Documentos Adjuntos
+                    </h5>
+                    <button type="button" class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#modalAgregarDocumento">
+                        <i class="fas fa-upload"></i> Agregar
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="documentosContainer">
+                        @if (Model.Documentos != null && Model.Documentos.Any())
+                        {
+                            <div class="list-group">
+                                @foreach (var doc in Model.Documentos.OrderByDescending(d => d.FechaCarga))
+                                {
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">
+                                                <i class="fas fa-file-pdf text-danger"></i> @doc.NombreArchivo
+                                            </h6>
+                                            <small class="text-muted">
+                                                <i class="fas fa-calendar"></i> @doc.FechaCarga.ToString("dd/MM/yyyy HH:mm")
+                                                | <i class="fas fa-user"></i> @doc.UsuarioCarga
+                                            </small>
+                                        </div>
+                                        <a href="@doc.RutaArchivo" target="_blank" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-external-link-alt"></i> Abrir
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="fas fa-folder-open fa-3x text-muted mb-2"></i>
+                                <p class="text-muted">No hay documentos adjuntos</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Cambiar Estado -->
+<div class="modal fade" id="modalCambiarEstado" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-exchange-alt"></i> Cambiar Estado del Caso
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formCambiarEstado">
+                    <div class="mb-3">
+                        <label class="form-label">Estado Actual:</label>
+                        <input type="text" class="form-control" value="@Model.Estado" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="nuevoEstado" class="form-label">Nuevo Estado:</label>
+                        <select id="nuevoEstado" class="form-select" required>
+                            <option value="">-- Seleccione --</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="En Proceso">En Proceso</option>
+                            <option value="Finalizado">Finalizado</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="cambiarEstado()">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Agregar Seguimiento -->
+<div class="modal fade" id="modalAgregarSeguimiento" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-plus"></i> Agregar Seguimiento
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formAgregarSeguimiento">
+                    <div class="mb-3">
+                        <label for="tipoMovimiento" class="form-label">Tipo de Movimiento: <span class="text-danger">*</span></label>
+                        <select id="tipoMovimiento" class="form-select" required>
+                            <option value="">-- Seleccione --</option>
+                            <option value="Audiencia">Audiencia</option>
+                            <option value="Presentación de Pruebas">Presentación de Pruebas</option>
+                            <option value="Notificación">Notificación</option>
+                            <option value="Informe Médico">Informe Médico</option>
+                            <option value="Resolución">Resolución</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="descripcionSeguimiento" class="form-label">Descripción:</label>
+                        <textarea id="descripcionSeguimiento" class="form-control" rows="4"
+                                  placeholder="Descripción detallada del evento..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-info" onclick="agregarSeguimiento()">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Agregar Documento -->
+<div class="modal fade" id="modalAgregarDocumento" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-upload"></i> Agregar Documento
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formAgregarDocumento">
+                    <div class="mb-3">
+                        <label for="nombreArchivo" class="form-label">Nombre del Documento: <span class="text-danger">*</span></label>
+                        <input type="text" id="nombreArchivo" class="form-control"
+                               placeholder="Ej: Denuncia Policial" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="rutaArchivo" class="form-label">URL del Documento: <span class="text-danger">*</span></label>
+                        <input type="url" id="rutaArchivo" class="form-control"
+                               placeholder="https://drive.google.com/..." required />
+                        <small class="text-muted">
+                            Ingrese el enlace de Google Drive, OneDrive, Dropbox, etc.
+                        </small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tipoDocumento" class="form-label">Tipo de Documento:</label>
+                        <select id="tipoDocumento" class="form-select">
+                            <option value="PDF">PDF</option>
+                            <option value="DOCX">Word</option>
+                            <option value="XLSX">Excel</option>
+                            <option value="JPG">Imagen</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-success" onclick="agregarDocumento()">
+                    <i class="fas fa-save"></i> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const idRegistro = @Model.IdRegistro;
+
+        // ===== CAMBIAR ESTADO =====
+        function cambiarEstado() {
+            const nuevoEstado = document.getElementById('nuevoEstado').value;
+
+            if (!nuevoEstado) {
+                alert('Seleccione un estado');
+                return;
+            }
+
+            fetch('/Registros/CambiarEstado', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `id=${idRegistro}&nuevoEstado=${nuevoEstado}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al cambiar estado');
+            });
+        }
+
+        // ===== AGREGAR SEGUIMIENTO =====
+        function agregarSeguimiento() {
+            const tipoMovimiento = document.getElementById('tipoMovimiento').value;
+            const descripcion = document.getElementById('descripcionSeguimiento').value;
+
+            if (!tipoMovimiento) {
+                alert('Seleccione un tipo de movimiento');
+                return;
+            }
+
+            fetch('/Seguimientos/Agregar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `idRegistro=${idRegistro}&tipoMovimiento=${tipoMovimiento}&descripcion=${descripcion}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al agregar seguimiento');
+            });
+        }
+
+        // ===== AGREGAR DOCUMENTO =====
+        function agregarDocumento() {
+            const nombreArchivo = document.getElementById('nombreArchivo').value;
+            const rutaArchivo = document.getElementById('rutaArchivo').value;
+            const tipoDocumento = document.getElementById('tipoDocumento').value;
+
+            if (!nombreArchivo || !rutaArchivo) {
+                alert('Complete todos los campos obligatorios');
+                return;
+            }
+
+            fetch('/Documentos/Agregar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `idRegistro=${idRegistro}&nombreArchivo=${nombreArchivo}&rutaArchivo=${rutaArchivo}&tipoDocumento=${tipoDocumento}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al agregar documento');
+            });
+        }
+    </script>
+}
+
+<style>
+    /* Timeline Styles */
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #dee2e6;
+        }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: -25px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 2px #0d6efd;
+    }
+
+    .timeline-content {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* Documentos */
+    .list-group-item {
+        border-left: 4px solid #198754;
+    }
+
+        .list-group-item:hover {
+            background-color: #f8f9fa;
+        }
+</style>

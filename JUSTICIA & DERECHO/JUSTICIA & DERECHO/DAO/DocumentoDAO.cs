@@ -11,7 +11,7 @@ namespace JUSTICIA___DERECHO.DAO
 
         public DocumentoDAO(IConfiguration configuration)
         {
-            cadena = configuration.GetConnectionString("JusticiaDB") ?? "";
+            cadena = configuration.GetConnectionString("cn") ?? "";
         }
 
         // =============================================
@@ -61,7 +61,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // ACTUALIZAR DOCUMENTO
+        // ACTUALIZAR DOCUMENTO - AHORA USA SP
         // =============================================
         public string Actualizar(DocumentoAdjunto entity)
         {
@@ -70,15 +70,9 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        UPDATE DocumentosAdjuntos 
-                        SET NombreArchivo = @NombreArchivo,
-                            RutaArchivo = @RutaArchivo,
-                            TipoDocumento = @TipoDocumento
-                        WHERE IdDocumento = @IdDocumento";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ActualizarDocumento", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdDocumento", entity.IdDocumento);
                         cmd.Parameters.AddWithValue("@NombreArchivo", entity.NombreArchivo);
                         cmd.Parameters.AddWithValue("@RutaArchivo", entity.RutaArchivo);
@@ -100,7 +94,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // ELIMINAR DOCUMENTO
+        // ELIMINAR DOCUMENTO - AHORA USA SP
         // =============================================
         public string Eliminar(int id)
         {
@@ -109,10 +103,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "DELETE FROM DocumentosAdjuntos WHERE IdDocumento = @IdDocumento";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_EliminarDocumento", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdDocumento", id);
+
                         cn.Open();
                         int filasAfectadas = cmd.ExecuteNonQuery();
                         mensaje = filasAfectadas > 0
@@ -129,7 +124,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // BUSCAR POR ID
+        // BUSCAR POR ID - AHORA USA SP
         // =============================================
         public DocumentoAdjunto? Buscar(int id)
         {
@@ -138,10 +133,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "SELECT * FROM DocumentosAdjuntos WHERE IdDocumento = @IdDocumento";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_BuscarDocumento", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdDocumento", id);
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {
@@ -161,7 +157,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // LISTAR TODOS
+        // LISTAR TODOS - AHORA USA SP
         // =============================================
         public IEnumerable<DocumentoAdjunto> Listado()
         {
@@ -170,9 +166,10 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "SELECT * FROM DocumentosAdjuntos ORDER BY FechaCarga DESC";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ListarDocumentos", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {
@@ -192,7 +189,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // LISTAR POR CASO
+        // LISTAR POR CASO - AHORA USA SP
         // =============================================
         public IEnumerable<DocumentoAdjunto> ListadoPorCaso(int idRegistro)
         {
@@ -201,14 +198,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        SELECT * FROM DocumentosAdjuntos 
-                        WHERE IdRegistro = @IdRegistro 
-                        ORDER BY FechaCarga DESC";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ListarDocumentosPorCaso", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdRegistro", idRegistro);
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {

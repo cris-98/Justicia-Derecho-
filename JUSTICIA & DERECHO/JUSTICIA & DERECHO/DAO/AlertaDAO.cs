@@ -11,11 +11,11 @@ namespace JUSTICIA___DERECHO.DAO
 
         public AlertaDAO(IConfiguration configuration)
         {
-            cadena = configuration.GetConnectionString("JusticiaDB") ?? "";
+            cadena = configuration.GetConnectionString("cn") ?? "";
         }
 
         // =============================================
-        // AGREGAR ALERTA
+        // AGREGAR ALERTA - AHORA USA SP
         // =============================================
         public string Agregar(Alerta entity)
         {
@@ -24,12 +24,9 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        INSERT INTO Alertas (IdRegistro, TipoAlerta, Mensaje, UsuarioDestino)
-                        VALUES (@IdRegistro, @TipoAlerta, @Mensaje, @UsuarioDestino)";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_AgregarAlerta", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdRegistro", entity.IdRegistro);
                         cmd.Parameters.AddWithValue("@TipoAlerta", entity.TipoAlerta);
                         cmd.Parameters.AddWithValue("@Mensaje", entity.Mensaje);
@@ -49,7 +46,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // ACTUALIZAR ALERTA
+        // ACTUALIZAR ALERTA - AHORA USA SP
         // =============================================
         public string Actualizar(Alerta entity)
         {
@@ -58,13 +55,9 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        UPDATE Alertas 
-                        SET Mensaje = @Mensaje, Leida = @Leida
-                        WHERE IdAlerta = @IdAlerta";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ActualizarAlerta", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdAlerta", entity.IdAlerta);
                         cmd.Parameters.AddWithValue("@Mensaje", entity.Mensaje);
                         cmd.Parameters.AddWithValue("@Leida", entity.Leida);
@@ -83,7 +76,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // ELIMINAR ALERTA
+        // ELIMINAR ALERTA - AHORA USA SP
         // =============================================
         public string Eliminar(int id)
         {
@@ -92,10 +85,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "DELETE FROM Alertas WHERE IdAlerta = @IdAlerta";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_EliminarAlerta", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdAlerta", id);
+
                         cn.Open();
                         cmd.ExecuteNonQuery();
                         mensaje = "✅ Alerta eliminada";
@@ -110,7 +104,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // BUSCAR POR ID
+        // BUSCAR POR ID - AHORA USA SP
         // =============================================
         public Alerta? Buscar(int id)
         {
@@ -119,10 +113,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "SELECT * FROM Alertas WHERE IdAlerta = @IdAlerta";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_BuscarAlerta", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdAlerta", id);
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {
@@ -142,7 +137,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // LISTAR TODAS
+        // LISTAR TODAS - AHORA USA SP
         // =============================================
         public IEnumerable<Alerta> Listado()
         {
@@ -151,9 +146,10 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "SELECT * FROM Alertas ORDER BY FechaAlerta DESC";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ListarAlertas", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {
@@ -252,7 +248,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // MARCAR TODAS COMO LEÍDAS
+        // MARCAR TODAS COMO LEÍDAS - AHORA USA SP
         // =============================================
         public string MarcarTodasComoLeidas(string abogado)
         {
@@ -261,14 +257,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        UPDATE Alertas 
-                        SET Leida = 1 
-                        WHERE UsuarioDestino = @Abogado AND Leida = 0";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_MarcarTodasAlertasLeidas", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@Abogado", abogado);
+
                         cn.Open();
                         int filasAfectadas = cmd.ExecuteNonQuery();
                         mensaje = $"✅ {filasAfectadas} alerta(s) marcadas como leídas";
@@ -283,7 +276,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // CONTAR PENDIENTES
+        // CONTAR PENDIENTES - AHORA USA SP
         // =============================================
         public int ContarPendientes(string abogado)
         {
@@ -292,16 +285,20 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        SELECT COUNT(*) 
-                        FROM Alertas 
-                        WHERE UsuarioDestino = @Abogado AND Leida = 0";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ContarAlertasPendientes", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@Abogado", abogado);
+
+                        SqlParameter paramContador = new SqlParameter("@Contador", SqlDbType.Int)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
+                        cmd.Parameters.Add(paramContador);
+
                         cn.Open();
-                        contador = Convert.ToInt32(cmd.ExecuteScalar());
+                        cmd.ExecuteNonQuery();
+                        contador = Convert.ToInt32(paramContador.Value);
                     }
                 }
             }

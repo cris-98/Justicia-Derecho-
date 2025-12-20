@@ -1,11 +1,19 @@
 is_global = true
 build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
 build_property.TargetPlatformMinVersion = 
 build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
 build_property.ProjectTypeGuids = 
 build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
 build_property.PlatformNeutralAssembly = 
 build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = JUSTICIA___DERECHO
 build_property.RootNamespace = JUSTICIA___DERECHO
@@ -30,6 +38,26 @@ build_metadata.AdditionalFiles.CssScope =
 
 [E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Registros/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0cm9zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Registros/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0cm9zXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Registros/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0cm9zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Registros/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0cm9zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Registros/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVnaXN0cm9zXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [E:/5to_Ciclo/DSW_1/Proyecto/Justicia-Derecho-/JUSTICIA & DERECHO/JUSTICIA & DERECHO/Views/Shared/Error.cshtml]

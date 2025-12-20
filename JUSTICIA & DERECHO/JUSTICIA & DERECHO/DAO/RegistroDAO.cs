@@ -7,12 +7,11 @@ namespace JUSTICIA___DERECHO.DAO
 {
     public class RegistroDAO : IRegistro
     {
-        // Cadena de conexión desde appsettings.json
         private readonly string cadena;
 
         public RegistroDAO(IConfiguration configuration)
         {
-            cadena = configuration.GetConnectionString("JusticiaDB") ?? "";
+            cadena = configuration.GetConnectionString("cn") ?? "";
         }
 
         // =============================================
@@ -38,7 +37,6 @@ namespace JUSTICIA___DERECHO.DAO
                         cmd.Parameters.AddWithValue("@OpcionLlenado", entity.OpcionLlenado ?? (object)DBNull.Value);
                         cmd.Parameters.AddWithValue("@UsuarioRegistro", entity.UsuarioRegistro);
 
-                        // Parámetro de salida para obtener el ID generado
                         SqlParameter paramIdRegistro = new SqlParameter("@IdRegistro", SqlDbType.Int)
                         {
                             Direction = ParameterDirection.Output
@@ -61,7 +59,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // ACTUALIZAR CASO
+        // ACTUALIZAR CASO - AHORA USA SP
         // =============================================
         public string Actualizar(Registro entity)
         {
@@ -70,20 +68,9 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        UPDATE Registros 
-                        SET Abogado = @Abogado,
-                            Patrocinado = @Patrocinado,
-                            FechaIngreso = @FechaIngreso,
-                            FechaVencimiento = @FechaVencimiento,
-                            TipoCaso = @TipoCaso,
-                            Dependencia = @Dependencia,
-                            OpcionLlenado = @OpcionLlenado,
-                            FechaActualizacion = GETDATE()
-                        WHERE IdRegistro = @IdRegistro";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ActualizarCaso", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdRegistro", entity.IdRegistro);
                         cmd.Parameters.AddWithValue("@Abogado", entity.Abogado);
                         cmd.Parameters.AddWithValue("@Patrocinado", entity.Patrocinado);
@@ -109,7 +96,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // ELIMINAR CASO
+        // ELIMINAR CASO - AHORA USA SP
         // =============================================
         public string Eliminar(int id)
         {
@@ -118,10 +105,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "DELETE FROM Registros WHERE IdRegistro = @IdRegistro";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_EliminarCaso", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdRegistro", id);
+
                         cn.Open();
                         int filasAfectadas = cmd.ExecuteNonQuery();
                         mensaje = filasAfectadas > 0
@@ -138,7 +126,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // BUSCAR CASO POR ID
+        // BUSCAR CASO POR ID - AHORA USA SP
         // =============================================
         public Registro? Buscar(int id)
         {
@@ -147,10 +135,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = "SELECT * FROM Registros WHERE IdRegistro = @IdRegistro";
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_BuscarCasoPorId", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@IdRegistro", id);
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {
@@ -170,7 +159,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // LISTAR TODOS LOS CASOS
+        // LISTAR TODOS LOS CASOS - AHORA USA SP
         // =============================================
         public IEnumerable<Registro> Listado()
         {
@@ -179,12 +168,10 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        SELECT * FROM Registros 
-                        ORDER BY FechaRegistro DESC";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ListarTodosCasos", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {
@@ -204,7 +191,7 @@ namespace JUSTICIA___DERECHO.DAO
         }
 
         // =============================================
-        // BUSCAR POR ABOGADO
+        // BUSCAR POR ABOGADO - AHORA USA SP
         // =============================================
         public IEnumerable<Registro> BuscarPorAbogado(string abogado)
         {
@@ -213,14 +200,11 @@ namespace JUSTICIA___DERECHO.DAO
             {
                 using (SqlConnection cn = new SqlConnection(cadena))
                 {
-                    string query = @"
-                        SELECT * FROM Registros 
-                        WHERE Abogado = @Abogado
-                        ORDER BY FechaRegistro DESC";
-
-                    using (SqlCommand cmd = new SqlCommand(query, cn))
+                    using (SqlCommand cmd = new SqlCommand("sp_ListarCasosPorAbogado", cn))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("@Abogado", abogado);
+
                         cn.Open();
                         using (SqlDataReader dr = cmd.ExecuteReader())
                         {

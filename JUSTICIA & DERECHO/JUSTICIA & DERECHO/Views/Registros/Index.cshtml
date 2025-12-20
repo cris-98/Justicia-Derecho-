@@ -1,0 +1,221 @@
+﻿@model IEnumerable<JUSTICIA___DERECHO.Models.Registro>
+@{
+    ViewData["Title"] = "Lista de Casos";
+}
+
+<div class="container-fluid mt-4">
+    <!-- Encabezado -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>
+                <i class="fas fa-folder-open"></i> @ViewBag.Titulo
+            </h2>
+            <p class="text-muted">Gestión de casos judiciales</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus-circle"></i> Nuevo Caso
+            </a>
+        </div>
+    </div>
+
+    <!-- Mensajes de feedback -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- ========================================= -->
+    <!-- FILTROS DE BÚSQUEDA CORREGIDOS -->
+    <!-- ========================================= -->
+    <div class="card mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                <i class="fas fa-filter"></i> Filtros de Búsqueda
+            </h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Buscar" method="get">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Número de Caso</label>
+                        <input type="text" name="numeroCaso" class="form-control"
+                               placeholder="CASO-2024-0001" value="@ViewBag.NumeroCaso" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Estado</label>
+                        <select name="estado" class="form-select">
+                            <option value="">Todos</option>
+                            <option value="Pendiente" selected="@(ViewBag.Estado == "Pendiente")">Pendiente</option>
+                            <option value="En Proceso" selected="@(ViewBag.Estado == "En Proceso")">En Proceso</option>
+                            <option value="Finalizado" selected="@(ViewBag.Estado == "Finalizado")">Finalizado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Dependencia</label>
+                        <select name="dependencia" class="form-select">
+                            <option value="">Todas</option>
+                            <option value="COMISARIA" selected="@(ViewBag.Dependencia == "COMISARIA")">COMISARIA</option>
+                            <option value="FISCALIA" selected="@(ViewBag.Dependencia == "FISCALIA")">FISCALIA</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+                    <!-- OPCIONAL: Filtros de fecha -->
+                    <div class="col-md-4">
+                        <label class="form-label">Fecha Desde</label>
+                        <input type="date" name="fechaDesde" class="form-control" value="@ViewBag.FechaDesde" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Fecha Hasta</label>
+                        <input type="date" name="fechaHasta" class="form-control" value="@ViewBag.FechaHasta" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">&nbsp;</label>
+                        <a asp-action="Index" class="btn btn-secondary w-100">
+                            <i class="fas fa-redo"></i> Limpiar Filtros
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de casos -->
+    <div class="card">
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nº Caso</th>
+                                <th>Patrocinado</th>
+                                <th>Abogado</th>
+                                <th>Tipo de Caso</th>
+                                <th>Dependencia</th>
+                                <th>Fecha Ingreso</th>
+                                <th>Vencimiento</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var caso in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@caso.NumeroCaso</strong>
+                                    </td>
+                                    <td>@caso.Patrocinado</td>
+                                    <td>@caso.Abogado</td>
+                                    <td>@caso.TipoCaso</td>
+                                    <td>
+                                        <span class="badge bg-secondary">@caso.Dependencia</span>
+                                    </td>
+                                    <td>@caso.FechaIngreso.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        @caso.FechaVencimiento.ToString("dd/MM/yyyy")
+                                        <br />
+                                        <span class="badge bg-@caso.ColorUrgencia">
+                                            @caso.DiasRestantes día(s)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (caso.Estado == "Pendiente")
+                                        {
+                                            <span class="badge bg-warning text-dark">@caso.Estado</span>
+                                        }
+                                        else if (caso.Estado == "En Proceso")
+                                        {
+                                            <span class="badge bg-info">@caso.Estado</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">@caso.Estado</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Details" asp-route-id="@caso.IdRegistro"
+                                               class="btn btn-sm btn-primary" title="Ver Detalle">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@caso.IdRegistro"
+                                               class="btn btn-sm btn-warning" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            @if (ViewBag.Rol == "Admin")
+                                            {
+                                                <button type="button" class="btn btn-sm btn-danger"
+                                                        onclick="confirmarEliminacion(@caso.IdRegistro, '@caso.NumeroCaso')"
+                                                        title="Eliminar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                    <p class="text-muted">No hay casos registrados con esos filtros</p>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Ver Todos los Casos
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Formulario oculto para eliminación -->
+<form id="formEliminar" method="post" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        function confirmarEliminacion(id, numeroCaso) {
+            if (confirm('¿Está seguro de eliminar el caso ' + numeroCaso + '?\n\nEsta acción no se puede deshacer.')) {
+                var form = document.getElementById('formEliminar');
+                form.action = '/Registros/Delete/' + id;
+                form.submit();
+            }
+        }
+    </script>
+}
+
+<style>
+    .table thead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .btn-group .btn {
+        margin: 0 2px;
+    }
+</style>

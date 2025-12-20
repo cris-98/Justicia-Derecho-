@@ -1,0 +1,213 @@
+﻿@model JUSTICIA___DERECHO.Models.Registro
+@{
+    ViewData["Title"] = "Registrar Nuevo Caso";
+}
+
+<div class="container-fluid">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Casos</a></li>
+            <li class="breadcrumb-item active">Nuevo Caso</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-plus-circle"></i> Registrar Nuevo Caso Judicial
+                    </h4>
+                </div>
+                <div class="card-body">
+
+                    <!-- Mensajes de error -->
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show">
+                            <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <!-- COLUMNA IZQUIERDA -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3 text-primary">
+                                    <i class="fas fa-user-tie"></i> Información del Caso
+                                </h5>
+
+                                <!-- Abogado -->
+                                <div class="mb-3">
+                                    <label asp-for="Abogado" class="form-label">
+                                        <i class="fas fa-user-tie"></i> Abogado Responsable
+                                    </label>
+                                    <input asp-for="Abogado" class="form-control" readonly style="background-color: #f8f9fa;" />
+                                    <small class="text-muted">Este campo se asigna automáticamente</small>
+                                    <span asp-validation-for="Abogado" class="text-danger"></span>
+                                </div>
+
+                                <!-- Patrocinado -->
+                                <div class="mb-3">
+                                    <label asp-for="Patrocinado" class="form-label">
+                                        <i class="fas fa-user"></i> Patrocinado (Cliente) <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="Patrocinado" class="form-control"
+                                           placeholder="Ej: Juan Carlos Pérez Rodríguez" required />
+                                    <span asp-validation-for="Patrocinado" class="text-danger"></span>
+                                </div>
+
+                                <!-- Número de Caso -->
+                                <div class="mb-3">
+                                    <label asp-for="NumeroCaso" class="form-label">
+                                        <i class="fas fa-hashtag"></i> Número de Caso
+                                    </label>
+                                    <input asp-for="NumeroCaso" class="form-control"
+                                           placeholder="Ej: CASO-2024-0001 (se genera automático si se deja vacío)" />
+                                    <small class="text-muted">Dejar vacío para generar automáticamente</small>
+                                    <span asp-validation-for="NumeroCaso" class="text-danger"></span>
+                                </div>
+
+                                <!-- Tipo de Caso -->
+                                <div class="mb-3">
+                                    <label asp-for="TipoCaso" class="form-label">
+                                        <i class="fas fa-gavel"></i> Tipo de Caso <span class="text-danger">*</span>
+                                    </label>
+                                    <select asp-for="TipoCaso" class="form-select" asp-items="ViewBag.TiposCaso" required>
+                                        <option value="">-- Seleccione un tipo --</option>
+                                    </select>
+                                    <span asp-validation-for="TipoCaso" class="text-danger"></span>
+                                </div>
+
+                                <!-- Dependencia -->
+                                <div class="mb-3">
+                                    <label asp-for="Dependencia" class="form-label">
+                                        <i class="fas fa-building"></i> Dependencia <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="Dependencia" id="comisaria"
+                                               value="COMISARIA" checked>
+                                        <label class="btn btn-outline-primary" for="comisaria">
+                                            <i class="fas fa-shield-alt"></i> COMISARIA
+                                        </label>
+
+                                        <input type="radio" class="btn-check" name="Dependencia" id="fiscalia"
+                                               value="FISCALIA">
+                                        <label class="btn btn-outline-primary" for="fiscalia">
+                                            <i class="fas fa-balance-scale"></i> FISCALIA
+                                        </label>
+                                    </div>
+                                    <span asp-validation-for="Dependencia" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- COLUMNA DERECHA -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3 text-primary">
+                                    <i class="fas fa-calendar-alt"></i> Fechas y Descripción
+                                </h5>
+
+                                <!-- Fecha de Ingreso -->
+                                <div class="mb-3">
+                                    <label asp-for="FechaIngreso" class="form-label">
+                                        <i class="fas fa-calendar-plus"></i> Fecha de Ingreso <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="FechaIngreso" type="date" class="form-control" required />
+                                    <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+                                </div>
+
+                                <!-- Fecha de Vencimiento -->
+                                <div class="mb-3">
+                                    <label asp-for="FechaVencimiento" class="form-label">
+                                        <i class="fas fa-calendar-times"></i> Fecha de Vencimiento <span class="text-danger">*</span>
+                                    </label>
+                                    <input asp-for="FechaVencimiento" type="date" class="form-control" required />
+                                    <small class="text-muted">Fecha límite para presentar documentos</small>
+                                    <span asp-validation-for="FechaVencimiento" class="text-danger"></span>
+                                </div>
+
+                                <!-- Descripción -->
+                                <div class="mb-3">
+                                    <label asp-for="OpcionLlenado" class="form-label">
+                                        <i class="fas fa-file-alt"></i> Descripción del Caso
+                                    </label>
+                                    <textarea asp-for="OpcionLlenado" class="form-control" rows="6"
+                                              placeholder="Descripción detallada del caso, hechos relevantes, etc."></textarea>
+                                    <small class="text-muted">Máximo 200 caracteres</small>
+                                    <span asp-validation-for="OpcionLlenado" class="text-danger"></span>
+                                </div>
+
+                                <!-- Estado (oculto, siempre Pendiente) -->
+                                <input asp-for="Estado" type="hidden" value="Pendiente" />
+                                <input asp-for="UsuarioRegistro" type="hidden" />
+                            </div>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <hr class="my-4" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Registrar Caso
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Establecer fecha mínima de vencimiento (mañana)
+        document.addEventListener('DOMContentLoaded', function() {
+            const fechaIngresoInput = document.querySelector('input[name="FechaIngreso"]');
+            const fechaVencimientoInput = document.querySelector('input[name="FechaVencimiento"]');
+
+            // Validar que fecha vencimiento sea mayor a fecha ingreso
+            fechaIngresoInput.addEventListener('change', function() {
+                const fechaIngreso = new Date(this.value);
+                fechaIngreso.setDate(fechaIngreso.getDate() + 1); // Mínimo un día después
+
+                const minFecha = fechaIngreso.toISOString().split('T')[0];
+                fechaVencimientoInput.setAttribute('min', minFecha);
+            });
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 15px;
+    }
+
+    .card-header {
+        border-radius: 15px 15px 0 0 !important;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+
+    .btn-lg {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+    }
+</style>
