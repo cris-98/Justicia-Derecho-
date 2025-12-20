@@ -1,40 +1,37 @@
-using System;
-using JUSTICIA___DERECHO.DAO;
+Ôªøusing JUSTICIA___DERECHO.DAO;
 using JUSTICIA___DERECHO.Repositorio;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Registrar cachÈ en memoria (necesario para la sesiÛn)
+// =============================================
+// CONFIGURAR SESIONES (NUEVO - REQUERIDO PARA LOGIN)
+// =============================================
 builder.Services.AddDistributedMemoryCache();
-
-// Configurar sesiones
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
-    options.Cookie.HttpOnly = true;
-    options.Cookie.IsEssential = true;
+    options.IdleTimeout = TimeSpan.FromMinutes(30); // Tiempo de expiraci√≥n de la sesi√≥n
+    options.Cookie.HttpOnly = true; // Solo accesible por HTTP (no JavaScript)
+    options.Cookie.IsEssential = true; // Esencial para el funcionamiento de la app
 });
 
-//InyecciÛn de Dependencias
+// =============================================
+// REGISTRAR SERVICIOS DE REPOSITORIOS (DAOs)
+// =============================================
 builder.Services.AddScoped<IRegistro, RegistroDAO>();
 builder.Services.AddScoped<ISeguimiento, SeguimientoDAO>();
 builder.Services.AddScoped<IDocumento, DocumentoDAO>();
 builder.Services.AddScoped<IAlerta, AlertaDAO>();
-
-// Otros servicios...
-builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IUsuario, UsuarioDAO>(); // ‚Üê NUEVO: Servicio de Usuarios para Login
 
 var app = builder.Build();
-
-
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -43,13 +40,16 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// El orden importa: UseSession antes de UseAuthorization y antes de endpoints
+// =============================================
+// HABILITAR SESIONES (NUEVO - IMPORTANTE)
+// DEBE IR ANTES DE UseAuthorization()
+// =============================================
 app.UseSession();
+
 app.UseAuthorization();
 
-//Modifcar ruta
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Account}/{action=Login}/{id?}"); // ‚Üê Ruta por defecto cambiada a Login
 
 app.Run();

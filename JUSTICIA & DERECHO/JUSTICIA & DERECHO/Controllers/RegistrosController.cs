@@ -26,16 +26,12 @@ namespace JUSTICIA___DERECHO.Controllers
 
         // =============================================
         // GET: /Registros/Index
-        // Lista todos los casos
+        // Lista todos los casos según el rol del usuario
         // =============================================
         public IActionResult Index()
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 // Verificar si el usuario está logueado
                 var usuario = HttpContext.Session.GetString("Usuario");
                 if (string.IsNullOrEmpty(usuario))
@@ -43,23 +39,13 @@ namespace JUSTICIA___DERECHO.Controllers
                     return RedirectToAction("Login", "Account");
                 }
 
-                // Obtener rol para decidir qué mostrar
+                // Obtener datos de la sesión para la lógica de visualización
                 var rol = HttpContext.Session.GetString("Rol");
                 var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
-                */
-
-                // ============================================
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA (eliminar cuando Login esté listo)
-                // Usamos 'Admin' como rol de prueba, puedes cambiarlo a "Abogado" para probar la otra rama.
-                // ============================================
-                var usuario = "admin"; // [SIMULACIÓN SIN LOGIN]
-                var rol = "Admin"; // [SIMULACIÓN SIN LOGIN]
-                var nombreCompleto = "Administrador del Sistema"; // [SIMULACIÓN SIN LOGIN]
 
                 IEnumerable<Registro> casos;
 
-                // Si es Admin, muestra todos los casos
-                // Si es Abogado, solo sus casos
+                // Lógica de permisos: Admin ve todo, Abogado solo lo suyo
                 if (rol == "Admin")
                 {
                     casos = _registro.Listado();
@@ -86,30 +72,18 @@ namespace JUSTICIA___DERECHO.Controllers
 
         // =============================================
         // GET: /Registros/Create
-        // Muestra formulario para nuevo caso
         // =============================================
         public IActionResult Create()
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 var usuario = HttpContext.Session.GetString("Usuario");
                 if (string.IsNullOrEmpty(usuario))
                 {
                     return RedirectToAction("Login", "Account");
                 }
-                var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
-                */
 
-                // ============================================
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA (eliminar cuando Login esté listo)
-                // Se simulan los datos del usuario que registra el caso.
-                // ============================================
-                var usuario = "abogado_prueba"; // [SIMULACIÓN SIN LOGIN]
-                var nombreCompleto = "Dr. Juan Pérez García"; // [SIMULACIÓN SIN LOGIN]
+                var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
 
                 var model = new Registro
                 {
@@ -118,9 +92,7 @@ namespace JUSTICIA___DERECHO.Controllers
                     UsuarioRegistro = usuario
                 };
 
-                // Preparar dropdowns
                 PrepararDropdowns();
-
                 return View(model);
             }
             catch (Exception ex)
@@ -132,7 +104,6 @@ namespace JUSTICIA___DERECHO.Controllers
 
         // =============================================
         // POST: /Registros/Create
-        // Procesa el formulario de nuevo caso
         // =============================================
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -140,53 +111,34 @@ namespace JUSTICIA___DERECHO.Controllers
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 var usuario = HttpContext.Session.GetString("Usuario");
                 if (string.IsNullOrEmpty(usuario))
                 {
                     return RedirectToAction("Login", "Account");
                 }
-                */
 
-                // ============================================
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA (eliminar cuando Login esté listo)
-                // Se simulan los datos del usuario que registra el caso.
-                // ============================================
-                var usuario = "abogado_prueba"; // [SIMULACIÓN SIN LOGIN]
-                var nombreCompleto = "Dr. Juan Pérez García"; // [SIMULACIÓN SIN LOGIN]
-
-                // Validar modelo
                 if (!ModelState.IsValid)
                 {
                     PrepararDropdowns();
                     return View(model);
                 }
 
-                // Validar fechas
                 if (model.FechaVencimiento <= model.FechaIngreso)
                 {
-                    ModelState.AddModelError("FechaVencimiento",
-                        "La fecha de vencimiento debe ser posterior a la fecha de ingreso");
+                    ModelState.AddModelError("FechaVencimiento", "La fecha de vencimiento debe ser posterior a la de ingreso");
                     PrepararDropdowns();
                     return View(model);
                 }
 
-                // Asegurar que los datos del usuario estén completos
-                // NOTA: Se comenta la línea que usa Session y se usa la variable de prueba.
-                // model.Abogado = HttpContext.Session.GetString("NombreCompleto") ?? model.Abogado;
+                // Asignar metadatos del usuario logueado
                 model.UsuarioRegistro = usuario;
-                model.Abogado = nombreCompleto ?? model.Abogado; // [SIMULACIÓN SIN LOGIN] - Usar dato de prueba
+                model.Abogado = HttpContext.Session.GetString("NombreCompleto") ?? model.Abogado;
 
-                // Generar número de caso automático si no se proporcionó
                 if (string.IsNullOrEmpty(model.NumeroCaso))
                 {
                     model.NumeroCaso = GenerarNumeroCaso();
                 }
 
-                // Guardar en BD
                 string mensaje = _registro.Agregar(model);
 
                 if (mensaje.Contains("✅"))
@@ -194,12 +146,10 @@ namespace JUSTICIA___DERECHO.Controllers
                     TempData["Success"] = mensaje;
                     return RedirectToAction("Index");
                 }
-                else
-                {
-                    TempData["Error"] = mensaje;
-                    PrepararDropdowns();
-                    return View(model);
-                }
+
+                TempData["Error"] = mensaje;
+                PrepararDropdowns();
+                return View(model);
             }
             catch (Exception ex)
             {
@@ -212,46 +162,28 @@ namespace JUSTICIA___DERECHO.Controllers
 
         // =============================================
         // GET: /Registros/Details/5
-        // Ver detalle completo del caso
         // =============================================
         public IActionResult Details(int id)
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 var usuario = HttpContext.Session.GetString("Usuario");
                 if (string.IsNullOrEmpty(usuario))
                 {
                     return RedirectToAction("Login", "Account");
                 }
-                */
 
-                // ============================================
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA (eliminar cuando Login esté listo)
-                // Estos datos se usan para la verificación de permisos (Admin vs Abogado).
-                // ============================================
-                var usuario = "admin"; // [SIMULACIÓN SIN LOGIN]
-                var rol = "Admin"; // [SIMULACIÓN SIN LOGIN]
-                var nombreCompleto = "Administrador del Sistema"; // [SIMULACIÓN SIN LOGIN]
-
-
-                // Obtener caso con todos sus detalles
                 var caso = _registro.ObtenerConDetalles(id);
-
                 if (caso == null)
                 {
                     TempData["Error"] = "Caso no encontrado";
                     return RedirectToAction("Index");
                 }
 
-                // Verificar permiso (Admin ve todo, Abogado solo sus casos)
-                // NOTA: Se comenta la línea que usa Session y se usa la variable de prueba.
-                // var rol = HttpContext.Session.GetString("Rol");
-                // var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
+                var rol = HttpContext.Session.GetString("Rol");
+                var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
 
+                // Verificación de seguridad: Validar si puede ver el caso
                 if (rol != "Admin" && caso.Abogado != nombreCompleto)
                 {
                     TempData["Error"] = "No tiene permiso para ver este caso";
@@ -260,7 +192,6 @@ namespace JUSTICIA___DERECHO.Controllers
 
                 ViewBag.Usuario = nombreCompleto;
                 ViewBag.Rol = rol;
-
                 return View(caso);
             }
             catch (Exception ex)
@@ -273,43 +204,26 @@ namespace JUSTICIA___DERECHO.Controllers
 
         // =============================================
         // GET: /Registros/Edit/5
-        // Muestra formulario para editar caso
         // =============================================
         public IActionResult Edit(int id)
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 var usuario = HttpContext.Session.GetString("Usuario");
                 if (string.IsNullOrEmpty(usuario))
                 {
                     return RedirectToAction("Login", "Account");
                 }
-                */
-
-                // ============================================
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA (eliminar cuando Login esté listo)
-                // Estos datos se usan para la verificación de permisos (Admin vs Abogado).
-                // ============================================
-                var usuario = "abogado_prueba"; // [SIMULACIÓN SIN LOGIN]
-                var rol = "Abogado"; // [SIMULACIÓN SIN LOGIN]
-                var nombreCompleto = "Dr. Juan Pérez García"; // [SIMULACIÓN SIN LOGIN]
 
                 var caso = _registro.Buscar(id);
-
                 if (caso == null)
                 {
                     TempData["Error"] = "Caso no encontrado";
                     return RedirectToAction("Index");
                 }
 
-                // Verificar permiso
-                // NOTA: Se comenta la línea que usa Session y se usa la variable de prueba.
-                // var rol = HttpContext.Session.GetString("Rol");
-                // var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
+                var rol = HttpContext.Session.GetString("Rol");
+                var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
 
                 if (rol != "Admin" && caso.Abogado != nombreCompleto)
                 {
@@ -329,7 +243,6 @@ namespace JUSTICIA___DERECHO.Controllers
 
         // =============================================
         // POST: /Registros/Edit/5
-        // Procesa la edición del caso
         // =============================================
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -337,21 +250,11 @@ namespace JUSTICIA___DERECHO.Controllers
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 var usuario = HttpContext.Session.GetString("Usuario");
                 if (string.IsNullOrEmpty(usuario))
                 {
                     return RedirectToAction("Login", "Account");
                 }
-                */
-
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA para que la acción continúe sin sesión.
-                // Puedes agregar aquí las variables si se necesitan para la lógica de actualización,
-                // aunque para la lógica de `_registro.Actualizar(model)` no son estrictamente necesarias.
-                var usuario = "abogado_prueba"; // [SIMULACIÓN SIN LOGIN]
 
                 if (id != model.IdRegistro)
                 {
@@ -365,20 +268,6 @@ namespace JUSTICIA___DERECHO.Controllers
                     return View(model);
                 }
 
-                // Validar fechas
-                if (model.FechaVencimiento <= model.FechaIngreso)
-                {
-                    ModelState.AddModelError("FechaVencimiento",
-                        "La fecha de vencimiento debe ser posterior a la fecha de ingreso");
-                    PrepararDropdowns(model);
-                    return View(model);
-                }
-
-                // NOTA: No se usa HttpContext.Session para asegurar que el usuario
-                // que está actualizando es el mismo que el abogado asociado al caso
-                // en este punto, ya que la verificación de permisos se hizo en el GET/Edit.
-                // Si esto es necesario, se deberían añadir variables de prueba para rol y nombre.
-
                 string mensaje = _registro.Actualizar(model);
 
                 if (mensaje.Contains("✅"))
@@ -386,12 +275,10 @@ namespace JUSTICIA___DERECHO.Controllers
                     TempData["Success"] = mensaje;
                     return RedirectToAction("Details", new { id = model.IdRegistro });
                 }
-                else
-                {
-                    TempData["Error"] = mensaje;
-                    PrepararDropdowns(model);
-                    return View(model);
-                }
+
+                TempData["Error"] = mensaje;
+                PrepararDropdowns(model);
+                return View(model);
             }
             catch (Exception ex)
             {
@@ -404,7 +291,6 @@ namespace JUSTICIA___DERECHO.Controllers
 
         // =============================================
         // POST: /Registros/Delete/5
-        // Elimina un caso
         // =============================================
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -412,33 +298,14 @@ namespace JUSTICIA___DERECHO.Controllers
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 var usuario = HttpContext.Session.GetString("Usuario");
                 var rol = HttpContext.Session.GetString("Rol");
 
                 if (string.IsNullOrEmpty(usuario) || rol != "Admin")
                 {
-                    TempData["Error"] = "No tiene permiso para eliminar casos";
+                    TempData["Error"] = "No tiene permiso para eliminar casos (Solo administradores)";
                     return RedirectToAction("Index");
                 }
-                */
-
-                // ============================================
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA (eliminar cuando Login esté listo)
-                // Se simulan los permisos de un administrador para permitir la eliminación.
-                // ============================================
-                var usuario = "admin"; // [SIMULACIÓN SIN LOGIN]
-                var rol = "Admin"; // [SIMULACIÓN SIN LOGIN]
-
-                if (rol != "Admin") // [SIMULACIÓN SIN LOGIN] - Solo verificar rol de prueba
-                {
-                    TempData["Error"] = "No tiene permiso para eliminar casos";
-                    return RedirectToAction("Index");
-                }
-
 
                 string mensaje = _registro.Eliminar(id);
                 TempData[mensaje.Contains("✅") ? "Success" : "Error"] = mensaje;
@@ -454,30 +321,18 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // POST: /Registros/CambiarEstado
-        // Cambia el estado de un caso (AJAX)
+        // POST: /Registros/CambiarEstado (AJAX)
         // =============================================
         [HttpPost]
         public IActionResult CambiarEstado(int id, string nuevoEstado)
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 var usuario = HttpContext.Session.GetString("Usuario");
                 if (string.IsNullOrEmpty(usuario))
                 {
                     return Json(new { success = false, message = "No autenticado" });
                 }
-                */
-
-                // ============================================
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA (eliminar cuando Login esté listo)
-                // Se simula el usuario que realiza el cambio de estado.
-                // ============================================
-                var usuario = "abogado_prueba"; // [SIMULACIÓN SIN LOGIN]
 
                 string mensaje = _registro.CambiarEstado(id, nuevoEstado, usuario);
 
@@ -490,17 +345,12 @@ namespace JUSTICIA___DERECHO.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error al cambiar estado");
-                return Json(new
-                {
-                    success = false,
-                    message = "Error al cambiar estado"
-                });
+                return Json(new { success = false, message = "Error interno del servidor" });
             }
         }
 
         // =============================================
         // GET: /Registros/Buscar
-        // Búsqueda con filtros
         // =============================================
         public IActionResult Buscar(
             string? numeroCaso,
@@ -511,10 +361,6 @@ namespace JUSTICIA___DERECHO.Controllers
         {
             try
             {
-                // ============================================
-                // TODO: Descomentar cuando el módulo de Login esté listo
-                // ============================================
-                /*
                 var usuario = HttpContext.Session.GetString("Usuario");
                 if (string.IsNullOrEmpty(usuario))
                 {
@@ -523,38 +369,15 @@ namespace JUSTICIA___DERECHO.Controllers
 
                 var rol = HttpContext.Session.GetString("Rol");
                 var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
-                */
 
-                // ============================================
-                // [SIMULACIÓN SIN LOGIN]: DATOS DE PRUEBA (eliminar cuando Login esté listo)
-                // Estos datos se usan para filtrar los casos por abogado si no es admin.
-                // ============================================
-                var usuario = "admin"; // [SIMULACIÓN SIN LOGIN]
-                var rol = "Admin"; // [SIMULACIÓN SIN LOGIN]
-                var nombreCompleto = "Administrador del Sistema"; // [SIMULACIÓN SIN LOGIN]
+                // Filtro de seguridad: Solo Admin puede buscar en todos, otros buscan en sus propios casos
+                string? abogado = (rol != "Admin") ? nombreCompleto : null;
 
-                // Si no es Admin, buscar solo en sus casos
-                string? abogado = rol != "Admin" ? nombreCompleto : null;
-
-                var casos = _registro.BuscarConFiltros(
-                    numeroCaso,
-                    abogado,
-                    estado,
-                    dependencia,
-                    fechaDesde,
-                    fechaHasta
-                );
+                var casos = _registro.BuscarConFiltros(numeroCaso, abogado, estado, dependencia, fechaDesde, fechaHasta);
 
                 ViewBag.Titulo = "Resultados de Búsqueda";
                 ViewBag.Usuario = nombreCompleto;
                 ViewBag.Rol = rol;
-
-                // Mantener filtros en ViewBag para repoblar formulario
-                ViewBag.NumeroCaso = numeroCaso;
-                ViewBag.Estado = estado;
-                ViewBag.Dependencia = dependencia;
-                ViewBag.FechaDesde = fechaDesde;
-                ViewBag.FechaHasta = fechaHasta;
 
                 return View("Index", casos);
             }
@@ -569,51 +392,18 @@ namespace JUSTICIA___DERECHO.Controllers
         // MÉTODOS AUXILIARES
         // =============================================
 
-        /// <summary>
-        /// Preparar dropdowns para los formularios
-        /// </summary>
         private void PrepararDropdowns(Registro? model = null)
         {
-            // Tipos de caso
-            ViewBag.TiposCaso = new SelectList(new[]
-            {
-                "Violencia Familiar",
-                "Pensión de Alimentos",
-                "Lesiones Graves",
-                "Divorcio",
-                "Violación",
-                "Robo",
-                "Estafa",
-                "Otro"
-            }, model?.TipoCaso);
-
-            // Dependencias
-            ViewBag.Dependencias = new SelectList(new[]
-            {
-                "COMISARIA",
-                "FISCALIA"
-            }, model?.Dependencia);
-
-            // Estados
-            ViewBag.Estados = new SelectList(new[]
-            {
-                "Pendiente",
-                "En Proceso",
-                "Finalizado"
-            }, model?.Estado);
+            ViewBag.TiposCaso = new SelectList(new[] { "Violencia Familiar", "Pensión de Alimentos", "Lesiones Graves", "Divorcio", "Violación", "Robo", "Estafa", "Otro" }, model?.TipoCaso);
+            ViewBag.Dependencias = new SelectList(new[] { "COMISARIA", "FISCALIA" }, model?.Dependencia);
+            ViewBag.Estados = new SelectList(new[] { "Pendiente", "En Proceso", "Finalizado" }, model?.Estado);
         }
 
-        /// <summary>
-        /// Generar número de caso automático
-        /// </summary>
         private string GenerarNumeroCaso()
         {
             var año = DateTime.Now.Year;
-            var casos = _registro.Listado().Count();
-            var numero = (casos + 1).ToString("D4"); // 0001, 0002, etc.
-            return $"CASO-{año}-{numero}";
+            var cantidad = _registro.Listado().Count();
+            return $"CASO-{año}-{(cantidad + 1):D4}";
         }
-
     }
 }
-

@@ -22,12 +22,6 @@ namespace JUSTICIA___DERECHO.Controllers
         {
             return View();
         }
-
-        [HttpGet]
-        public IActionResult Login()
-        {
-            return View("~/Views/Account/Login.cshtml");
-        }
     }
 }
        

@@ -1,4 +1,19 @@
-﻿<!DOCTYPE html>
+﻿@{
+    // =============================================
+    // VERIFICAR SESIÓN (evita acceso sin login)
+    // =============================================
+    var usuario = Context.Session.GetString("Usuario");
+    var nombreCompleto = Context.Session.GetString("NombreCompleto") ?? "Usuario";
+    var rol = Context.Session.GetString("Rol") ?? "Usuario";
+
+    // Si no hay sesión activa, redirigir al login
+    if (string.IsNullOrEmpty(usuario))
+    {
+        Context.Response.Redirect("/Account/Login");
+        return;
+    }
+}
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
@@ -170,6 +185,8 @@
                 </div>
 
                 <ul class="nav flex-column">
+                    @if (rol == "Abogado") { 
+
                     <!-- Dashboard -->
                     <li class="nav-item">
                         <a class="nav-link sidebar-item" asp-controller="Home" asp-action="Index">
@@ -205,33 +222,45 @@
                             <span class="alert-badge">3</span>
                         </a>
                     </li>
+                    }
 
                     <!-- Sección: ADMINISTRACIÓN -->
-                    <div class="sidebar-section">Administración</div>
+                    @if (rol == "Admin")
+                    {
+                        <div class="sidebar-section">Administración</div>
 
-                    <!-- Usuarios (para otros módulos) -->
-                    <li class="nav-item">
+                        <!-- Usuarios (para otros módulos) -->
+                        <!--
+                        <li class="nav-item">
                         <a class="nav-link sidebar-item" href="#" onclick="alert('Módulo pendiente - Tu compañero lo implementará')">
-                            <span class="sidebar-icon"><i class="bi bi-person-badge"></i></span>
-                            Usuarios
+                        <span class="sidebar-icon"><i class="bi bi-person-badge"></i></span>
+                        Usuarios
                         </a>
-                    </li>
+                        </li>
+                        -->
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item" asp-controller="Account" asp-action="Register">
+                                <span class="sidebar-icon"><i class="bi bi-person-badge"></i></span>
+                                Usuarios
+                            </a>
+                        </li>
 
-                    <!-- Historial de Cambios -->
-                    <li class="nav-item">
-                        <a class="nav-link sidebar-item" href="#" onclick="alert('Módulo pendiente')">
-                            <span class="sidebar-icon"><i class="bi bi-clock-history"></i></span>
-                            Historial
-                        </a>
-                    </li>
+                        <!-- Historial de Cambios -->
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item" href="#" onclick="alert('Módulo pendiente')">
+                                <span class="sidebar-icon"><i class="bi bi-clock-history"></i></span>
+                                Historial
+                            </a>
+                        </li>
 
-                    <!-- Reportes -->
-                    <li class="nav-item">
-                        <a class="nav-link sidebar-item" href="#" onclick="alert('Módulo pendiente')">
-                            <span class="sidebar-icon"><i class="fas fa-chart-bar"></i></span>
-                            Reportes
-                        </a>
-                    </li>
+                        <!-- Reportes -->
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item" href="#" onclick="alert('Módulo pendiente')">
+                                <span class="sidebar-icon"><i class="fas fa-chart-bar"></i></span>
+                                Reportes
+                            </a>
+                        </li>
+                    }
                 </ul>
             </div>
         </nav>
@@ -249,17 +278,11 @@
                 </div>
                 <div>
                     <!-- TODO: Descomentar cuando Login esté listo -->
-                    <!--
                     <form asp-controller="Account" asp-action="Logout" method="post">
                         <button type="submit" class="btn btn-dark">
                             Cerrar sesión <i class="bi bi-box-arrow-right"></i>
                         </button>
                     </form>
-                    -->
-                    <!-- TEMPORAL: Botón de prueba -->
-                    <button class="btn btn-dark" onclick="alert('Login pendiente - desarrollado por tu compañero')">
-                        Cerrar sesión <i class="bi bi-box-arrow-right"></i>
-                    </button>
                 </div>
             </header>
 
