@@ -4,11 +4,23 @@ namespace JUSTICIA___DERECHO.Repositorio
 {
     public interface IUsuario
     {
+        // Autenticación
         Usuario? ValidarCredenciales(string usuario, string password);
-        string RegistrarUsuario(Usuario model);
-        string Actualizar(Usuario model);
-        string CambiarPassword(int idUsuario, string passwordActual, string passwordNueva);
+
+        // CRUD Básico
+        string RegistrarUsuario(Usuario u);
+        string Actualizar(Usuario u);
+        string Eliminar(int id);
         Usuario? Buscar(int idUsuario);
+
+        // Consultas
         IEnumerable<Usuario> ListarTodos();
+        IEnumerable<Usuario> ListarActivos();
+        Usuario? BuscarPorEmail(string email);
+
+        // Operaciones especiales
+        string CambiarPassword(int id, string actual, string nueva);
+        string CambiarEstadoUsuario(int id, bool activo);
+        void ActualizarUltimoAcceso(int id);
     }
 }

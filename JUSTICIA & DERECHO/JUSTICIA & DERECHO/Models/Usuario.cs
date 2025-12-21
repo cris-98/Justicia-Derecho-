@@ -33,6 +33,11 @@ namespace JUSTICIA___DERECHO.Models
         public bool Activo { get; set; } = true;
         public DateTime FechaCreacion { get; set; }
         public DateTime? UltimoAcceso { get; set; }
+
+        // Propiedad calculada para mostrar el estado
+        public string EstadoTexto => Activo ? "Activo" : "Inactivo";
+
+        public string EstadoColor => Activo ? "success" : "danger";
     }
 }
 

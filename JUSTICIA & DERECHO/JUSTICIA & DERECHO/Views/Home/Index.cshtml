@@ -1,5 +1,21 @@
 ﻿@{
+    // =============================================
+    // VERIFICAR SESIÓN (evita acceso sin login)
+    // =============================================
+    var usuario = Context.Session.GetString("Usuario");
+    var nombreCompleto = Context.Session.GetString("NombreCompleto") ?? "Usuario";
+    var rol = Context.Session.GetString("Rol") ?? "Usuario";
+
+    // Si no hay sesión activa, redirigir al login
+    if (string.IsNullOrEmpty(usuario))
+    {
+        Context.Response.Redirect("/Account/Login");
+        return;
+    }
+}
+@{
     ViewData["Title"] = "Dashboard";
+
 }
 
 <div class="container-fluid">
@@ -32,10 +48,12 @@
                 </div>
             </div>
         </div>
-
+        
         <!-- Casos Pendientes -->
-        <div class="col-md-3">
-            <div class="card stat-card border-0 shadow-sm h-100 bg-gradient-warning">
+        @if (rol == "Abogado")
+        {
+            <div class="col-md-3">
+                <div class="card stat-card border-0 shadow-sm h-100 bg-gradient-warning">
                 <div class="card-body text-center text-white">
                     <div class="stat-icon mb-3">
                         <i class="fas fa-clock fa-3x"></i>
@@ -51,10 +69,12 @@
                 </div>
             </div>
         </div>
-
+        }
         <!-- Casos En Proceso -->
-        <div class="col-md-3">
-            <div class="card stat-card border-0 shadow-sm h-100 bg-gradient-info">
+        @if (rol == "Abogado")
+        {
+            <div class="col-md-3">
+                <div class="card stat-card border-0 shadow-sm h-100 bg-gradient-info">
                 <div class="card-body text-center text-white">
                     <div class="stat-icon mb-3">
                         <i class="fas fa-spinner fa-3x"></i>
@@ -70,6 +90,7 @@
                 </div>
             </div>
         </div>
+        }
 
         <!-- Casos Finalizados -->
         <div class="col-md-3">
@@ -89,6 +110,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 
     <!-- Alertas y Acciones Rápidas -->
