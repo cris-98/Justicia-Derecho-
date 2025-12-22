@@ -1,5 +1,20 @@
 ﻿@model JUSTICIA___DERECHO.Models.Registro
 @{
+    // =============================================
+    // VERIFICAR SESIÓN (evita acceso sin login)
+    // =============================================
+    var usuario = Context.Session.GetString("Usuario");
+    var nombreCompleto = Context.Session.GetString("NombreCompleto") ?? "Usuario";
+    var rol = Context.Session.GetString("Rol") ?? "Usuario";
+
+    // Si no hay sesión activa, redirigir al login
+    if (string.IsNullOrEmpty(usuario))
+    {
+        Context.Response.Redirect("/Account/Login");
+        return;
+    }
+}
+@{
     ViewData["Title"] = "Editar Caso";
 }
 
@@ -79,6 +94,8 @@
                                 </div>
 
                                 <!-- Abogado -->
+                                @if (ViewBag.rol == "Admin")
+                                {
                                 <div class="mb-3">
                                     <label asp-for="Abogado" class="form-label">
                                         <i class="fas fa-user-tie"></i> Abogado Responsable <span class="text-danger">*</span>
@@ -86,6 +103,17 @@
                                     <input asp-for="Abogado" class="form-control" required />
                                     <span asp-validation-for="Abogado" class="text-danger"></span>
                                 </div>
+                                }
+                                else
+                                {
+                                <div class="mb-3">
+                                    <label class="form-label">
+                                        <i class="fas fa-hashtag"></i> Abogado Responsable
+                                    </label>
+                                    <input value="@Model.Abogado" class="form-control" readonly style="background-color: #f8f9fa;" />
+                                    <small class="text-muted">Este campo no puede ser modificado</small>
+                                </div>
+                                }
 
                                 <!-- Patrocinado -->
                                 <div class="mb-3">

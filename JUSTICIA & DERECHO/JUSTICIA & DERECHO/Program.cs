@@ -25,6 +25,7 @@ builder.Services.AddScoped<ISeguimiento, SeguimientoDAO>();
 builder.Services.AddScoped<IDocumento, DocumentoDAO>();
 builder.Services.AddScoped<IAlerta, AlertaDAO>();
 builder.Services.AddScoped<IUsuario, UsuarioDAO>(); // ← NUEVO: Servicio de Usuarios para Login
+builder.Services.AddScoped<IHistorialCambio, HistorialCambioDAO>(); // ← NUEVO: Servicio de Historial de Cambios
 
 var app = builder.Build();
 

@@ -38,6 +38,7 @@ namespace JUSTICIA___DERECHO.Controllers
 
                 var usuarios = _usuario.ListarTodos();
 
+                // ✅ CORRECCIÓN: Enviar datos al ViewBag para que el Layout los use
                 ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
                 ViewBag.Rol = rol;
 
@@ -66,6 +67,9 @@ namespace JUSTICIA___DERECHO.Controllers
                     TempData["Error"] = "No tiene permisos";
                     return RedirectToAction("Index", "Home");
                 }
+
+                ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                ViewBag.Rol = rol;
 
                 PrepararDropdowns();
                 return View(new Usuario());
@@ -97,6 +101,8 @@ namespace JUSTICIA___DERECHO.Controllers
 
                 if (!ModelState.IsValid)
                 {
+                    ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                    ViewBag.Rol = rol;
                     PrepararDropdowns(model);
                     return View(model);
                 }
@@ -105,6 +111,8 @@ namespace JUSTICIA___DERECHO.Controllers
                 if (model.Password != model.ConfirmarPassword)
                 {
                     ModelState.AddModelError("ConfirmarPassword", "Las contraseñas no coinciden");
+                    ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                    ViewBag.Rol = rol;
                     PrepararDropdowns(model);
                     return View(model);
                 }
@@ -118,6 +126,8 @@ namespace JUSTICIA___DERECHO.Controllers
                 }
 
                 TempData["Error"] = mensaje;
+                ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                ViewBag.Rol = rol;
                 PrepararDropdowns(model);
                 return View(model);
             }
@@ -125,6 +135,8 @@ namespace JUSTICIA___DERECHO.Controllers
             {
                 _logger.LogError(ex, "Error al crear usuario");
                 TempData["Error"] = "Error al registrar el usuario";
+                ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                ViewBag.Rol = HttpContext.Session.GetString("Rol");
                 PrepararDropdowns(model);
                 return View(model);
             }
@@ -153,6 +165,9 @@ namespace JUSTICIA___DERECHO.Controllers
                     return RedirectToAction("Index");
                 }
 
+                ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                ViewBag.Rol = rol;
+
                 PrepararDropdowns(user);
                 return View(user);
             }
@@ -172,7 +187,6 @@ namespace JUSTICIA___DERECHO.Controllers
         {
             try
             {
-
                 var usuario = HttpContext.Session.GetString("Usuario");
                 var rol = HttpContext.Session.GetString("Rol");
 
@@ -190,6 +204,8 @@ namespace JUSTICIA___DERECHO.Controllers
 
                 if (!ModelState.IsValid)
                 {
+                    ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                    ViewBag.Rol = rol;
                     PrepararDropdowns(model);
                     return View(model);
                 }
@@ -203,6 +219,8 @@ namespace JUSTICIA___DERECHO.Controllers
                 }
 
                 TempData["Error"] = mensaje;
+                ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                ViewBag.Rol = rol;
                 PrepararDropdowns(model);
                 return View(model);
             }
@@ -210,6 +228,8 @@ namespace JUSTICIA___DERECHO.Controllers
             {
                 _logger.LogError(ex, "Error al actualizar usuario");
                 TempData["Error"] = "Error al actualizar el usuario";
+                ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                ViewBag.Rol = HttpContext.Session.GetString("Rol");
                 PrepararDropdowns(model);
                 return View(model);
             }
@@ -247,7 +267,7 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // GET: /Usuarios/CambiarPassword/5 (Futura Implementacion)
+        // GET: /Usuarios/CambiarPassword/5
         // =============================================
         public IActionResult CambiarPassword(int? id)
         {
@@ -285,6 +305,8 @@ namespace JUSTICIA___DERECHO.Controllers
                     return RedirectToAction("Index", "Home");
                 }
 
+                ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                ViewBag.Rol = rol;
                 ViewBag.NombreUsuario = user.NombreCompleto;
                 ViewBag.IdUsuario = idUsuario;
 
@@ -297,23 +319,6 @@ namespace JUSTICIA___DERECHO.Controllers
             }
         }
 
-        // =============================================
-        // POST: /Usuarios/CambiarPassword
-        // =============================================
-        [HttpGet]
-        public IActionResult CambiarPassword()
-        {
-            var usuario = HttpContext.Session.GetString("Usuario");
-            if (string.IsNullOrEmpty(usuario))
-            {
-                return RedirectToAction("Login");
-            }
-
-            // ESTA LÍNEA ES LA QUE FALTA:
-            ViewBag.NombreUsuario = HttpContext.Session.GetString("NombreCompleto");
-
-            return View();
-        }
         // =============================================
         // POST: /Usuarios/CambiarPassword
         // =============================================
@@ -374,7 +379,7 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // GET: /Usuarios/MiPerfil (Futura implementacion)
+        // GET: /Usuarios/MiPerfil
         // =============================================
         public IActionResult MiPerfil()
         {
@@ -395,7 +400,10 @@ namespace JUSTICIA___DERECHO.Controllers
                     return RedirectToAction("Index", "Home");
                 }
 
+                ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+                ViewBag.Rol = HttpContext.Session.GetString("Rol");
                 ViewBag.EsPropietario = true;
+
                 return View(user);
             }
             catch (Exception ex)
@@ -406,7 +414,7 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // POST: /Usuarios/ActualizarPerfil (Futura Implementacion)
+        // POST: /Usuarios/ActualizarPerfil
         // =============================================
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -454,11 +462,11 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // MÉTODOS AUXILIARES (Futura Implementacion)
+        // MÉTODOS AUXILIARES
         // =============================================
         private void PrepararDropdowns(Usuario? model = null)
         {
-            ViewBag.Roles = new SelectList(new[] { "Admin", "Abogado" }, model?.Rol);
+            ViewBag.Roles = new SelectList(new[] { "Admin", "Abogado", "Usuario" }, model?.Rol);
         }
     }
 }

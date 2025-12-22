@@ -11,6 +11,7 @@ namespace JUSTICIA___DERECHO.Controllers
         private readonly ISeguimiento _seguimiento;
         private readonly IDocumento _documento;
         private readonly ILogger<RegistrosController> _logger;
+        private const int REGISTROS_POR_PAGINA = 7;
 
         public RegistrosController(
             IRegistro registro,
@@ -26,9 +27,9 @@ namespace JUSTICIA___DERECHO.Controllers
 
         // =============================================
         // GET: /Registros/Index
-        // Lista todos los casos según el rol del usuario
+        // Lista todos los casos según el rol del usuario CON PAGINACIÓN
         // =============================================
-        public IActionResult Index()
+        public IActionResult Index(int pagina = 1)
         {
             try
             {
@@ -57,10 +58,27 @@ namespace JUSTICIA___DERECHO.Controllers
                     ViewBag.Titulo = "Mis Casos";
                 }
 
+                // Aplicar paginación
+                var totalRegistros = casos.Count();
+                var totalPaginas = (int)Math.Ceiling(totalRegistros / (double)REGISTROS_POR_PAGINA);
+
+                // Validar página
+                if (pagina < 1) pagina = 1;
+                if (pagina > totalPaginas && totalPaginas > 0) pagina = totalPaginas;
+
+                var casosPaginados = casos
+                    .Skip((pagina - 1) * REGISTROS_POR_PAGINA)
+                    .Take(REGISTROS_POR_PAGINA)
+                    .ToList();
+
+                // Datos de paginación
+                ViewBag.PaginaActual = pagina;
+                ViewBag.TotalPaginas = totalPaginas;
+                ViewBag.TotalRegistros = totalRegistros;
                 ViewBag.Usuario = nombreCompleto;
                 ViewBag.Rol = rol;
 
-                return View(casos);
+                return View(casosPaginados);
             }
             catch (Exception ex)
             {
@@ -82,7 +100,7 @@ namespace JUSTICIA___DERECHO.Controllers
                 {
                     return RedirectToAction("Login", "Account");
                 }
-
+                CargarDatosSesion();
                 var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
 
                 var model = new Registro
@@ -221,7 +239,7 @@ namespace JUSTICIA___DERECHO.Controllers
                     TempData["Error"] = "Caso no encontrado";
                     return RedirectToAction("Index");
                 }
-
+                CargarDatosSesion();
                 var rol = HttpContext.Session.GetString("Rol");
                 var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
 
@@ -350,14 +368,15 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // GET: /Registros/Buscar
+        // GET: /Registros/Buscar - CON PAGINACIÓN
         // =============================================
         public IActionResult Buscar(
             string? numeroCaso,
             string? estado,
             string? dependencia,
             DateTime? fechaDesde,
-            DateTime? fechaHasta)
+            DateTime? fechaHasta,
+            int pagina = 1)
         {
             try
             {
@@ -375,11 +394,33 @@ namespace JUSTICIA___DERECHO.Controllers
 
                 var casos = _registro.BuscarConFiltros(numeroCaso, abogado, estado, dependencia, fechaDesde, fechaHasta);
 
+                // Aplicar paginación
+                var totalRegistros = casos.Count();
+                var totalPaginas = (int)Math.Ceiling(totalRegistros / (double)REGISTROS_POR_PAGINA);
+
+                if (pagina < 1) pagina = 1;
+                if (pagina > totalPaginas && totalPaginas > 0) pagina = totalPaginas;
+
+                var casosPaginados = casos
+                    .Skip((pagina - 1) * REGISTROS_POR_PAGINA)
+                    .Take(REGISTROS_POR_PAGINA)
+                    .ToList();
+
+                // Guardar filtros en ViewBag para mantenerlos en la paginación
+                ViewBag.NumeroCaso = numeroCaso;
+                ViewBag.Estado = estado;
+                ViewBag.Dependencia = dependencia;
+                ViewBag.FechaDesde = fechaDesde?.ToString("yyyy-MM-dd");
+                ViewBag.FechaHasta = fechaHasta?.ToString("yyyy-MM-dd");
+
+                ViewBag.PaginaActual = pagina;
+                ViewBag.TotalPaginas = totalPaginas;
+                ViewBag.TotalRegistros = totalRegistros;
                 ViewBag.Titulo = "Resultados de Búsqueda";
                 ViewBag.Usuario = nombreCompleto;
                 ViewBag.Rol = rol;
 
-                return View("Index", casos);
+                return View("Index", casosPaginados);
             }
             catch (Exception ex)
             {
@@ -400,7 +441,7 @@ namespace JUSTICIA___DERECHO.Controllers
                 {
                     return RedirectToAction("Login", "Account");
                 }
-
+                CargarDatosSesion();
                 var rol = HttpContext.Session.GetString("Rol");
                 var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
 
@@ -428,7 +469,6 @@ namespace JUSTICIA___DERECHO.Controllers
                 return RedirectToAction("Index");
             }
         }
-
         // =============================================
         // MÉTODOS AUXILIARES
         // =============================================
@@ -445,6 +485,11 @@ namespace JUSTICIA___DERECHO.Controllers
             var año = DateTime.Now.Year;
             var cantidad = _registro.Listado().Count();
             return $"CASO-{año}-{(cantidad + 1):D4}";
+        }
+        protected void CargarDatosSesion()
+        {
+            ViewBag.Usuario = HttpContext.Session.GetString("NombreCompleto");
+            ViewBag.Rol = HttpContext.Session.GetString("Rol");
         }
     }
 }

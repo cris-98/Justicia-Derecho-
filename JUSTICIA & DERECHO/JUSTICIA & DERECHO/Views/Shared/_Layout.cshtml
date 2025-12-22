@@ -216,20 +216,12 @@
                     </li>
 
                     <!-- Casos Próximos a Vencer -->
-                    <!-- 
-                       <li class="nav-item">
-                            <a class="nav-link sidebar-item" href="#" onclick="alert('Funcionalidad en desarrollo')">
-                                <span class="sidebar-icon"><i class="fas fa-clock"></i></span>
-                                Próximos a Vencer
-                                <span class="alert-badge">3</span>
-                            </a>
-                       </li>
-                    -->
                     <li class="nav-item">
                             <a class="nav-link sidebar-item" asp-controller="Registros" asp-action="ProximosVencimientos">
                                 <span class="sidebar-icon"><i class="fas fa-clock"></i></span>
                                 Próximos a Vencer
-                                <span class="alert-badge">3</span>
+                                @* Invocación dinámica del contador *@
+                                @await Component.InvokeAsync("ContadorVencimientos")
                             </a>
                     </li>
 
@@ -250,7 +242,7 @@
 
                         <!-- Historial de Cambios -->
                         <li class="nav-item">
-                            <a class="nav-link sidebar-item" href="#" onclick="alert('Módulo pendiente')">
+                            <a class="nav-link sidebar-item" asp-controller="Historial" asp-action="Index">
                                 <span class="sidebar-icon"><i class="bi bi-clock-history"></i></span>
                                 Historial
                             </a>
