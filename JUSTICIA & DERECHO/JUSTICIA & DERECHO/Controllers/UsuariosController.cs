@@ -466,7 +466,7 @@ namespace JUSTICIA___DERECHO.Controllers
         // =============================================
         private void PrepararDropdowns(Usuario? model = null)
         {
-            ViewBag.Roles = new SelectList(new[] { "Admin", "Abogado", "Usuario" }, model?.Rol);
+            ViewBag.Roles = new SelectList(new[] { "Admin", "Abogado"}, model?.Rol);
         }
     }
 }

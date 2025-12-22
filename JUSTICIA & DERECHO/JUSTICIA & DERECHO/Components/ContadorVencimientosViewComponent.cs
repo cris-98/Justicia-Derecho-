@@ -16,7 +16,7 @@ namespace JUSTICIA___DERECHO.Components
         {
             var rol = HttpContext.Session.GetString("Rol");
             var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
-            int dias = 7; // Mismo criterio que usas en tu controlador
+            int dias = 15; // Mismo criterio que usas en tu controlador
 
             int total = 0;
 

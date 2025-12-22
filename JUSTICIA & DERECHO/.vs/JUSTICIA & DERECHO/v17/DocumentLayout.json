@@ -3,20 +3,16 @@
   "WorkspaceRootPath": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\registros\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\registros\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\controllers\\registroscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\controllers\\registroscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\registros\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\registros\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\shared\\components\\contadorvencimientos\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\shared\\components\\contadorvencimientos\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|e:\\5to_ciclo\\dsw_1\\proyecto\\justicia-derecho-\\justicia \u0026 derecho\\justicia \u0026 derecho\\repositorio\\iregistro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99AD719D-0C6B-4691-B33B-7EC0D198971D}|JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO.csproj|solutionrelative:justicia \u0026 derecho\\repositorio\\iregistro.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -42,55 +38,41 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Registros\\Edit.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Registros\\Edit.cshtml",
-              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Registros\\Edit.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Registros\\Edit.cshtml",
-              "ViewState": "AgIAANgAAAAAAAAAAAAAAOYAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-22T03:28:19.719Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Home\\Index.cshtml",
-              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIMAAABMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-22T03:18:18.544Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
-              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAADwAAAAAAAAAAAAowFEAAAAUAAAAAAAAAA==",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Registros\\Index.cshtml",
+              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Registros\\Index.cshtml",
+              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Registros\\Index.cshtml",
+              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Registros\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMYAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-22T22:19:55.459Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RegistrosController.cs",
+              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Controllers\\RegistrosController.cs",
+              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Controllers\\RegistrosController.cs",
+              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Controllers\\RegistrosController.cs",
+              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Controllers\\RegistrosController.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAwwCwAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-22T03:16:32.306Z",
+              "WhenOpened": "2025-12-22T22:05:35.816Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Default.cshtml",
-              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Shared\\Components\\ContadorVencimientos\\Default.cshtml",
-              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Views\\Shared\\Components\\ContadorVencimientos\\Default.cshtml",
-              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Views\\Shared\\Components\\ContadorVencimientos\\Default.cshtml",
-              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Views\\Shared\\Components\\ContadorVencimientos\\Default.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-22T03:10:01.707Z",
-              "EditorCaption": ""
+              "Title": "IRegistro.cs",
+              "DocumentMoniker": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Repositorio\\IRegistro.cs",
+              "RelativeDocumentMoniker": "JUSTICIA \u0026 DERECHO\\Repositorio\\IRegistro.cs",
+              "ToolTip": "E:\\5to_Ciclo\\DSW_1\\Proyecto\\Justicia-Derecho-\\JUSTICIA \u0026 DERECHO\\JUSTICIA \u0026 DERECHO\\Repositorio\\IRegistro.cs",
+              "RelativeToolTip": "JUSTICIA \u0026 DERECHO\\Repositorio\\IRegistro.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T22:03:43.555Z"
             }
           ]
         }

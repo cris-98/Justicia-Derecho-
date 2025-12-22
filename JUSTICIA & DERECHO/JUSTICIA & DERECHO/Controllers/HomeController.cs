@@ -59,7 +59,7 @@ namespace JUSTICIA___DERECHO.Controllers
                 ViewBag.CasosFinalizados = casos.Count(c => c.Estado == "Finalizado");
 
                 // Casos próximos a vencer (7 días o menos)
-                var casosUrgentes = _registro.CasosProximosVencer(7)
+                var casosUrgentes = _registro.CasosProximosVencer(15)
                     .Where(c => rol == "Admin" || c.Abogado == nombreCompleto)
                     .Take(5)
                     .ToList();

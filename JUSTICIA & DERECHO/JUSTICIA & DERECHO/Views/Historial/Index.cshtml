@@ -36,7 +36,9 @@
         </div>
     }
 
-    <!-- Filtros de búsqueda -->
+    <!-- ========================================= -->
+    <!-- FILTROS DE BÚSQUEDA CORREGIDOS -->
+    <!-- ========================================= -->
     <div class="card mb-4">
         <div class="card-header bg-light">
             <h5 class="mb-0">
@@ -46,38 +48,56 @@
         <div class="card-body">
             <form asp-action="Buscar" method="get">
                 <div class="row g-3">
-                    <div class="col-md-3">
-                        <label class="form-label">Usuario</label>
-                        <input type="text" name="usuario" class="form-control"
-                               placeholder="admin" value="@ViewBag.UsuarioFiltro" />
+                    <!-- ✅ FILTRO 1: ID Registro -->
+                    <div class="col-md-2">
+                        <label class="form-label">ID Registro</label>
+                        <input type="number" name="idRegistro" class="form-control"
+                               placeholder="123" value="@ViewBag.IdRegistro" min="1" />
                     </div>
+
+                    <!-- ✅ FILTRO 2: Usuario que modificó -->
+                    <div class="col-md-3">
+                        <label class="form-label">Usuario que Modificó</label>
+                        <input type="text" name="usuario" class="form-control"
+                               placeholder="admin, abogado1..." value="@ViewBag.UsuarioFiltro" />
+                    </div>
+
+                    <!-- ✅ FILTRO 3: Campo Modificado -->
                     <div class="col-md-3">
                         <label class="form-label">Campo Modificado</label>
                         <select name="campoModificado" class="form-select">
-                            <option value="">Todos</option>
+                            <option value="">-- Todos --</option>
                             <option value="Estado" selected="@(ViewBag.CampoModificado == "Estado")">Estado</option>
                             <option value="Abogado" selected="@(ViewBag.CampoModificado == "Abogado")">Abogado</option>
+                            <option value="Patrocinado" selected="@(ViewBag.CampoModificado == "Patrocinado")">Patrocinado</option>
+                            <option value="FechaIngreso" selected="@(ViewBag.CampoModificado == "FechaIngreso")">Fecha Ingreso</option>
                             <option value="FechaVencimiento" selected="@(ViewBag.CampoModificado == "FechaVencimiento")">Fecha Vencimiento</option>
+                            <option value="TipoCaso" selected="@(ViewBag.CampoModificado == "TipoCaso")">Tipo de Caso</option>
+                            <option value="Dependencia" selected="@(ViewBag.CampoModificado == "Dependencia")">Dependencia</option>
+                            <option value="Descripcion" selected="@(ViewBag.CampoModificado == "Descripcion")">Descripción</option>
                         </select>
                     </div>
+
+                    <!-- ✅ FILTRO 4: Fecha Desde -->
                     <div class="col-md-2">
                         <label class="form-label">Fecha Desde</label>
                         <input type="date" name="fechaDesde" class="form-control" value="@ViewBag.FechaDesde" />
                     </div>
+
+                    <!-- ✅ FILTRO 5: Fecha Hasta -->
                     <div class="col-md-2">
                         <label class="form-label">Fecha Hasta</label>
                         <input type="date" name="fechaHasta" class="form-control" value="@ViewBag.FechaHasta" />
                     </div>
-                    <div class="col-md-2">
-                        <label class="form-label">&nbsp;</label>
-                        <button type="submit" class="btn btn-primary w-100">
+                </div>
+
+                <!-- Botones de búsqueda -->
+                <div class="row g-3 mt-2">
+                    <div class="col-md-12 d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-primary">
                             <i class="fas fa-search"></i> Buscar
                         </button>
-                    </div>
-                </div>
-                <div class="row g-3 mt-2">
-                    <div class="col-md-12 text-end">
-                        <a asp-action="Index" class="btn btn-secondary btn-sm">
+                        <a asp-action="Index" class="btn btn-secondary">
                             <i class="fas fa-redo"></i> Limpiar Filtros
                         </a>
                     </div>
@@ -86,7 +106,9 @@
         </div>
     </div>
 
-    <!-- Tabla de historial -->
+    <!-- ========================================= -->
+    <!-- TABLA DE HISTORIAL -->
+    <!-- ========================================= -->
     <div class="card">
         <div class="card-body">
             @if (Model != null && Model.Any())
@@ -98,6 +120,7 @@
                                 <th>Fecha/Hora</th>
                                 <th>Nº Caso</th>
                                 <th>Patrocinado</th>
+                                <th>Abogado</th>
                                 <th>Campo Modificado</th>
                                 <th>Cambio Realizado</th>
                                 <th>Usuario</th>
@@ -118,6 +141,11 @@
                                         <strong>@cambio.NumeroCaso</strong>
                                     </td>
                                     <td>@cambio.Patrocinado</td>
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            <i class="fas fa-user-tie"></i> @cambio.Abogado
+                                        </span>
+                                    </td>
                                     <td>
                                         <span class="badge bg-info">@cambio.CampoModificado</span>
                                     </td>
@@ -206,5 +234,9 @@
 
     .text-decoration-line-through {
         text-decoration: line-through;
+    }
+
+    .gap-2 {
+        gap: 0.5rem !important;
     }
 </style>

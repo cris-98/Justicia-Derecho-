@@ -6,7 +6,7 @@ namespace JUSTICIA___DERECHO.Repositorio
     {
         IEnumerable<Registro> BuscarPorAbogado(string abogado);
 
-        IEnumerable<Registro> CasosProximosVencer(int dias = 7);
+        IEnumerable<Registro> CasosProximosVencer(int dias = 15);
 
         Registro? ObtenerConDetalles(int id);
         string CambiarEstado(int id, string nuevoEstado, string usuario);

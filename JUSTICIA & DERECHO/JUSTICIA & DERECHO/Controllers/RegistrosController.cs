@@ -273,7 +273,7 @@ namespace JUSTICIA___DERECHO.Controllers
                 {
                     return RedirectToAction("Login", "Account");
                 }
-
+                model.UsuarioRegistro = usuario;
                 if (id != model.IdRegistro)
                 {
                     TempData["Error"] = "ID no coincide";
@@ -432,7 +432,7 @@ namespace JUSTICIA___DERECHO.Controllers
         // =============================================
         // GET: /Registros/ProximosVencimientos
         // =============================================
-        public IActionResult ProximosVencimientos(int dias = 7)
+        public IActionResult ProximosVencimientos(int dias = 15 )
         {
             try
             {

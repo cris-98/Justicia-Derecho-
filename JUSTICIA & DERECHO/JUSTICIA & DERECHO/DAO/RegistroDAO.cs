@@ -79,6 +79,8 @@ namespace JUSTICIA___DERECHO.DAO
                         cmd.Parameters.AddWithValue("@TipoCaso", entity.TipoCaso);
                         cmd.Parameters.AddWithValue("@Dependencia", entity.Dependencia);
                         cmd.Parameters.AddWithValue("@OpcionLlenado", entity.OpcionLlenado ?? (object)DBNull.Value);
+                        /* Tengo que agregar cmd.Parameters.AddWithValue("@UsuarioRegistro", entity.UsuarioRegistro) verdad ?*/
+                        cmd.Parameters.AddWithValue("@UsuarioModificacion", entity.UsuarioRegistro);
 
                         cn.Open();
                         int filasAfectadas = cmd.ExecuteNonQuery();
