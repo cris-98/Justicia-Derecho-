@@ -125,14 +125,25 @@
                                     <span asp-validation-for="Patrocinado" class="text-danger"></span>
                                 </div>
 
-                                <!-- Tipo de Caso -->
+                                <!-- Tipo de Caso (faltante)-->
                                 <div class="mb-3">
                                     <label asp-for="TipoCaso" class="form-label">
                                         <i class="fas fa-gavel"></i> Tipo de Caso <span class="text-danger">*</span>
                                     </label>
-                                    <select asp-for="TipoCaso" class="form-select" asp-items="ViewBag.TiposCaso" required>
-                                        <option value="">-- Seleccione un tipo --</option>
-                                    </select>
+                                    @if (ViewBag.Rol == "Abogado")
+                                    {
+                                        <select asp-for="TipoCaso" class="form-select"
+                                                asp-items="ViewBag.TiposCaso"
+                                                style="background-color: #f8f9fa; pointer-events: none;" tabindex="-1">
+                                            <option value="">-- Seleccione un tipo --</option>
+                                        </select>
+                                    }
+                                    else
+                                    {
+                                        <select asp-for="TipoCaso" class="form-select" asp-items="ViewBag.TiposCaso" required>
+                                            <option value="">-- Seleccione un tipo --</option>
+                                        </select>
+                                    }
                                     <span asp-validation-for="TipoCaso" class="text-danger"></span>
                                 </div>
 
@@ -164,24 +175,40 @@
                                     <i class="fas fa-calendar-alt"></i> Fechas y Estado
                                 </h5>
 
-                                <!-- Fecha de Ingreso -->
+
+                                <!-- Fecha de Ingreso (faltante )-->
                                 <div class="mb-3">
                                     <label asp-for="FechaIngreso" class="form-label">
                                         <i class="fas fa-calendar-plus"></i> Fecha de Ingreso <span class="text-danger">*</span>
                                     </label>
-                                    <input asp-for="FechaIngreso" type="date" class="form-control" required />
+                                    @if (ViewBag.rol == "Abogado")
+                                    {
+                                        @* Se muestra como texto plano o input readonly para que el usuario no lo cambie *@
+                                        <input asp-for="FechaIngreso" type="date" class="form-control" readonly style="background-color: #f8f9fa;" />
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="FechaIngreso" type="date" class="form-control" required />
+                                    }
                                     <span asp-validation-for="FechaIngreso" class="text-danger"></span>
                                 </div>
 
-                                <!-- Fecha de Vencimiento -->
+                                <!-- Fecha de Vencimiento (faltante)-->
                                 <div class="mb-3">
                                     <label asp-for="FechaVencimiento" class="form-label">
                                         <i class="fas fa-calendar-times"></i> Fecha de Vencimiento <span class="text-danger">*</span>
                                     </label>
-                                    <input asp-for="FechaVencimiento" type="date" class="form-control" required />
+                                    @if (ViewBag.rol == "Abogado")
+                                    {
+                                        <input asp-for="FechaVencimiento" type="date" class="form-control" readonly style="background-color: #f8f9fa;" />
+                                    }else
+                                    {
+                                        <input asp-for="FechaVencimiento" type="date" class="form-control" required />
+                                    }
                                     <small class="text-muted">Fecha límite para presentar documentos</small>
                                     <span asp-validation-for="FechaVencimiento" class="text-danger"></span>
                                 </div>
+
 
                                 <!-- Estado Actual (Solo lectura) -->
                                 <div class="mb-3">
@@ -194,13 +221,17 @@
                                     </small>
                                 </div>
 
-                                <!-- Descripción -->
+
+                                
+                                <!-- Descripción (Faltante)-->
                                 <div class="mb-3">
                                     <label asp-for="OpcionLlenado" class="form-label">
                                         <i class="fas fa-file-alt"></i> Descripción del Caso
                                     </label>
-                                    <textarea asp-for="OpcionLlenado" class="form-control" rows="5"
-                                              placeholder="Descripción detallada del caso..."></textarea>
+                           
+                                        <textarea asp-for="OpcionLlenado" class="form-control" rows="5"
+                                                  placeholder="Descripción detallada del caso..."></textarea>
+                                    
                                     <small class="text-muted">Máximo 200 caracteres</small>
                                     <span asp-validation-for="OpcionLlenado" class="text-danger"></span>
                                 </div>
@@ -209,7 +240,7 @@
                                 <div class="alert alert-light border">
                                     <small class="text-muted">
                                         <i class="fas fa-info-circle"></i> <strong>Registrado:</strong> @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")<br />
-                                        <i class="fas fa-user"></i> <strong>Por:</strong> @Model.UsuarioRegistro
+                                        <i class="fas fa-user"></i> <strong>Por:</strong> @Model.Abogado
                                         @if (Model.FechaActualizacion.HasValue)
                                         {
                                             <br />
