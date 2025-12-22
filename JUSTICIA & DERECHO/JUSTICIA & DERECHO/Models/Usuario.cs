@@ -10,7 +10,7 @@ namespace JUSTICIA___DERECHO.Models
         [Display(Name = "Usuario")]
         public string UsuarioLogin { get; set; } = string.Empty; // Mapea a columna 'Usuario'
 
-        [Required(ErrorMessage = "La contraseña es obligatoria")]
+        /*[Required(ErrorMessage = "La contraseña es obligatoria")]*/
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
 

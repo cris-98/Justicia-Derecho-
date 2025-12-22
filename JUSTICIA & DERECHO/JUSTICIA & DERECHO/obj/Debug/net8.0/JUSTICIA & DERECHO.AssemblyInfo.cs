@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("JUSTICIA & DERECHO")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cfc1197bfda480dc53d0b6be5dd866fff59afd76")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f8cb07eb916c876d80179be90bd04b6946b338c")]
 [assembly: System.Reflection.AssemblyProductAttribute("JUSTICIA & DERECHO")]
 [assembly: System.Reflection.AssemblyTitleAttribute("JUSTICIA & DERECHO")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

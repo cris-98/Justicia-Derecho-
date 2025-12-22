@@ -78,7 +78,7 @@ namespace JUSTICIA___DERECHO.Controllers
                 _logger.LogInformation("Usuario {Usuario} ha iniciado sesión exitosamente", user.UsuarioLogin);
 
                 // Redirigir según el rol
-                return RedirectToAction("Index", "Registros");
+                return RedirectToAction("Index", "Home");
             }
             catch (Exception ex)
             {

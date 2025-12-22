@@ -105,9 +105,11 @@ namespace JUSTICIA___DERECHO.DAO
                     SqlCommand cmd = new SqlCommand("sp_ActualizarUsuario", cn);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@IdUsuario", u.IdUsuario);
+                    cmd.Parameters.AddWithValue("@Usuario", u.UsuarioLogin);
                     cmd.Parameters.AddWithValue("@NombreCompleto", u.NombreCompleto);
                     cmd.Parameters.AddWithValue("@Email", u.Email);
                     cmd.Parameters.AddWithValue("@Rol", u.Rol);
+                    cmd.Parameters.AddWithValue("@Activo", u.Activo);
 
                     cn.Open();
                     int result = (int)cmd.ExecuteScalar();
@@ -134,15 +136,26 @@ namespace JUSTICIA___DERECHO.DAO
             try
             {
                 using (SqlConnection cn = new SqlConnection(_cadena))
+                using (SqlCommand cmd = new SqlCommand("sp_CambiarPassword", cn))
                 {
-                    SqlCommand cmd = new SqlCommand("sp_CambiarPassword", cn);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@IdUsuario", id);
                     cmd.Parameters.AddWithValue("@PasswordActual", actual);
                     cmd.Parameters.AddWithValue("@PasswordNueva", nueva);
 
+                    // Parámetro para capturar el RETURN del stored procedure
+                    var returnParam = new SqlParameter("@ReturnVal", SqlDbType.Int)
+                    {
+                        Direction = ParameterDirection.ReturnValue
+                    };
+                    cmd.Parameters.Add(returnParam);
+
                     cn.Open();
-                    int result = (int)cmd.ExecuteScalar();
+                    cmd.ExecuteNonQuery();
+
+                    int result = returnParam.Value != null && returnParam.Value != DBNull.Value
+                        ? Convert.ToInt32(returnParam.Value)
+                        : 0;
 
                     return result == -1
                         ? "❌ La contraseña actual es incorrecta"

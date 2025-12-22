@@ -172,6 +172,7 @@ namespace JUSTICIA___DERECHO.Controllers
         {
             try
             {
+
                 var usuario = HttpContext.Session.GetString("Usuario");
                 var rol = HttpContext.Session.GetString("Rol");
 
@@ -246,7 +247,7 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // GET: /Usuarios/CambiarPassword/5
+        // GET: /Usuarios/CambiarPassword/5 (Futura Implementacion)
         // =============================================
         public IActionResult CambiarPassword(int? id)
         {
@@ -296,6 +297,23 @@ namespace JUSTICIA___DERECHO.Controllers
             }
         }
 
+        // =============================================
+        // POST: /Usuarios/CambiarPassword
+        // =============================================
+        [HttpGet]
+        public IActionResult CambiarPassword()
+        {
+            var usuario = HttpContext.Session.GetString("Usuario");
+            if (string.IsNullOrEmpty(usuario))
+            {
+                return RedirectToAction("Login");
+            }
+
+            // ESTA LÍNEA ES LA QUE FALTA:
+            ViewBag.NombreUsuario = HttpContext.Session.GetString("NombreCompleto");
+
+            return View();
+        }
         // =============================================
         // POST: /Usuarios/CambiarPassword
         // =============================================
@@ -356,7 +374,7 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // GET: /Usuarios/MiPerfil
+        // GET: /Usuarios/MiPerfil (Futura implementacion)
         // =============================================
         public IActionResult MiPerfil()
         {
@@ -388,7 +406,7 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // POST: /Usuarios/ActualizarPerfil
+        // POST: /Usuarios/ActualizarPerfil (Futura Implementacion)
         // =============================================
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -436,11 +454,11 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
-        // MÉTODOS AUXILIARES
+        // MÉTODOS AUXILIARES (Futura Implementacion)
         // =============================================
         private void PrepararDropdowns(Usuario? model = null)
         {
-            ViewBag.Roles = new SelectList(new[] { "Admin", "Abogado", "Usuario" }, model?.Rol);
+            ViewBag.Roles = new SelectList(new[] { "Admin", "Abogado" }, model?.Rol);
         }
     }
 }

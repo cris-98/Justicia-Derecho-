@@ -192,10 +192,12 @@
                 </div>
                 <div class="card-body">
                     <div class="d-grid gap-2">
-                        <a asp-controller="Registros" asp-action="Create"
-                           class="btn btn-primary btn-lg">
-                            <i class="fas fa-plus-circle"></i> Registrar Nuevo Caso
-                        </a>
+                        @if(rol== "Abogado") {
+                            <a asp-controller="Registros" asp-action="Create"
+                            class="btn btn-primary btn-lg">
+                                <i class="fas fa-plus-circle"></i> Registrar Nuevo Caso
+                            </a>
+                        }
                         <a asp-controller="Registros" asp-action="Index"
                            class="btn btn-info">
                             <i class="fas fa-list"></i> Ver Todos los Casos

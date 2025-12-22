@@ -1,0 +1,83 @@
+﻿@model JUSTICIA___DERECHO.Models.Usuario
+
+@{
+    ViewData["Title"] = "Editar Usuario";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2><i class="fas fa-user-edit text-warning"></i> Editar Usuario</h2>
+            <p class="text-muted">Modifique la información del usuario #@Model.IdUsuario</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Volver a la lista
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="IdUsuario" />
+
+                <div class="row">
+                    <div class="col-md-6 border-end">
+                        <h5 class="mb-3 text-primary">Información de Cuenta</h5>
+
+                        <div class="mb-3">
+                            <label asp-for="UsuarioLogin" class="form-label">Nombre de Usuario</label>
+                            <input asp-for="UsuarioLogin" class="form-control" />
+                            <span asp-validation-for="UsuarioLogin" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Rol" class="form-label">Rol del Sistema</label>
+                            <select asp-for="Rol" asp-items="ViewBag.Roles" class="form-select"></select>
+                            <span asp-validation-for="Rol" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check form-switch mt-4">
+                                <input class="form-check-input" type="checkbox" asp-for="Activo">
+                                <label class="form-check-label" asp-for="Activo">Usuario Activo</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 ps-md-4">
+                        <h5 class="mb-3 text-primary">Información Personal</h5>
+
+                        <div class="mb-3">
+                            <label asp-for="NombreCompleto" class="form-label">Nombre Completo</label>
+                            <input asp-for="NombreCompleto" class="form-control" />
+                            <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Correo Electrónico</label>
+                            <input asp-for="Email" class="form-control" type="email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

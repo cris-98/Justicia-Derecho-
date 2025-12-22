@@ -1,0 +1,300 @@
+﻿@model IEnumerable<JUSTICIA___DERECHO.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+
+    // Verificar sesión
+    var usuario = Context.Session.GetString("Usuario");
+    var rol = Context.Session.GetString("Rol");
+
+    if (string.IsNullOrEmpty(usuario) || rol != "Admin")
+    {
+        Context.Response.Redirect("/Home/Index");
+        return;
+    }
+}
+
+<div class="container-fluid">
+    <!-- Encabezado -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2 class="mb-2">
+                <i class="fas fa-users text-primary"></i> Gestión de Usuarios
+            </h2>
+            <p class="text-muted">Administración de usuarios del sistema</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-user-plus"></i> Nuevo Usuario
+            </a>
+        </div>
+    </div>
+
+    <!-- Alertas -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Estadísticas Rápidas -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h3 class="display-4">@Model.Count()</h3>
+                    <p class="mb-0"><i class="fas fa-users"></i> Total Usuarios</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <h3 class="display-4">@Model.Count(u => u.Activo)</h3>
+                    <p class="mb-0"><i class="fas fa-user-check"></i> Activos</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h3 class="display-4">@Model.Count(u => !u.Activo)</h3>
+                    <p class="mb-0"><i class="fas fa-user-times"></i> Inactivos</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <h3 class="display-4">@Model.Count(u => u.Rol == "Admin")</h3>
+                    <p class="mb-0"><i class="fas fa-user-shield"></i> Admins</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Usuarios -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-bottom">
+            <h5 class="mb-0">
+                <i class="fas fa-list"></i> Lista de Usuarios
+            </h5>
+        </div>
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="tablaUsuarios">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Nombre Completo</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Fecha Creación</th>
+                                <th>Último Acceso</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model.OrderByDescending(u => u.FechaCreacion))
+                            {
+                                <tr>
+                                    <td><strong>#@user.IdUsuario</strong></td>
+                                    <td>
+                                        <i class="fas fa-user text-muted"></i>
+                                        <strong>@user.UsuarioLogin</strong>
+                                    </td>
+                                    <td>@user.NombreCompleto</td>
+                                    <td>
+                                        <i class="fas fa-envelope text-muted"></i>
+                                        @user.Email
+                                    </td>
+                                    <td>
+                                        @if (user.Rol == "Admin")
+                                        {
+                                            <span class="badge bg-danger">
+                                                <i class="fas fa-crown"></i> @user.Rol
+                                            </span>
+                                        }
+                                        else if (user.Rol == "Abogado")
+                                        {
+                                            <span class="badge bg-primary">
+                                                <i class="fas fa-briefcase"></i> @user.Rol
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                <i class="fas fa-user"></i> @user.Rol
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input estado-switch"
+                                                   type="checkbox"
+                                                   data-id="@user.IdUsuario"
+                                                   @(user.Activo ? "checked" : "")
+                                                   title="Cambiar estado">
+                                            <label class="form-check-label">
+                                                <span class="badge bg-@user.EstadoColor">
+                                                    @user.EstadoTexto
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            @user.FechaCreacion.ToString("dd/MM/yyyy")
+                                        </small>
+                                    </td>
+                                    <td>
+                                        @if (user.UltimoAcceso.HasValue)
+                                        {
+                                            <small class="text-muted">
+                                                <i class="fas fa-clock"></i>
+                                                @user.UltimoAcceso.Value.ToString("dd/MM/yyyy HH:mm")
+                                            </small>
+                                        }
+                                        else
+                                        {
+                                            <small class="text-muted">Sin acceso</small>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Edit"
+                                               asp-route-id="@user.IdUsuario"
+                                               class="btn btn-sm btn-warning"
+                                               title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="CambiarPassword"
+                                               asp-route-id="@user.IdUsuario"
+                                               class="btn btn-sm btn-info"
+                                               title="Cambiar Contraseña">
+                                                <i class="fas fa-key"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-users fa-4x text-muted mb-3"></i>
+                    <p class="text-muted">No hay usuarios registrados</p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Crear Primer Usuario
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Inicializar DataTables (si está disponible)
+            if ($.fn.DataTable) {
+                $('#tablaUsuarios').DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
+                    },
+                    order: [[6, 'desc']], // Ordenar por fecha de creación
+                    pageLength: 25
+                });
+            }
+
+            // Cambiar estado de usuario (AJAX)
+            $('.estado-switch').on('change', function () {
+                const checkbox = $(this);
+                const idUsuario = checkbox.data('id');
+                const nuevoEstado = checkbox.is(':checked');
+
+                Swal.fire({
+                    title: '¿Confirmar cambio?',
+                    text: nuevoEstado ? '¿Activar este usuario?' : '¿Desactivar este usuario?',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sí, cambiar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: '@Url.Action("CambiarEstado", "Usuarios")',
+                            type: 'POST',
+                            data: {
+                                id: idUsuario,
+                                activo: nuevoEstado
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: '¡Éxito!',
+                                        text: response.message,
+                                        timer: 2000,
+                                        showConfirmButton: false
+                                    }).then(() => {
+                                        location.reload();
+                                    });
+                                } else {
+                                    Swal.fire('Error', response.message, 'error');
+                                    checkbox.prop('checked', !nuevoEstado);
+                                }
+                            },
+                            error: function () {
+                                Swal.fire('Error', 'Error al cambiar el estado', 'error');
+                                checkbox.prop('checked', !nuevoEstado);
+                            }
+                        });
+                    } else {
+                        checkbox.prop('checked', !nuevoEstado);
+                    }
+                });
+            });
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border-radius: 10px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        cursor: pointer;
+    }
+
+    .form-switch .form-check-input {
+        cursor: pointer;
+        width: 3em;
+        height: 1.5em;
+    }
+
+    .btn-group .btn {
+        margin: 0 2px;
+    }
+</style>

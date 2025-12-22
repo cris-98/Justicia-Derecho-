@@ -389,6 +389,47 @@ namespace JUSTICIA___DERECHO.Controllers
         }
 
         // =============================================
+        // GET: /Registros/ProximosVencimientos
+        // =============================================
+        public IActionResult ProximosVencimientos(int dias = 7)
+        {
+            try
+            {
+                var usuario = HttpContext.Session.GetString("Usuario");
+                if (string.IsNullOrEmpty(usuario))
+                {
+                    return RedirectToAction("Login", "Account");
+                }
+
+                var rol = HttpContext.Session.GetString("Rol");
+                var nombreCompleto = HttpContext.Session.GetString("NombreCompleto");
+
+                IEnumerable<Registro> casos;
+
+                if (rol == "Admin")
+                {
+                    casos = _registro.CasosProximosVencer(dias);
+                }
+                else
+                {
+                    casos = _registro.CasosProximosVencer(dias)
+                                     .Where(c => c.Abogado == nombreCompleto);
+                }
+
+                ViewBag.Titulo = $"Casos próximos a vencer (≤ {dias} días)";
+                ViewBag.Dias = dias;
+
+                return View(casos);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error al cargar próximos vencimientos");
+                TempData["Error"] = "Error al cargar los casos próximos a vencer";
+                return RedirectToAction("Index");
+            }
+        }
+
+        // =============================================
         // MÉTODOS AUXILIARES
         // =============================================
 
